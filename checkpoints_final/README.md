@@ -1,8 +1,8 @@
 **공개 체크포인트**
 
-가중치 파일은 Git에 넣지 않는다. 9개 모두 Hugging Face Hub에 올릴 예정이다.
+가중치 파일은 Git에 넣지 않는다. 9개 모두 Hugging Face Hub에 공개했다.
 
-- 다운로드: <https://huggingface.co/PLACEHOLDER/fs-cil-checkpoints> (업로드 후 실제 주소로 바꿀 자리)
+- [Hugging Face에서 체크포인트 다운로드](https://huggingface.co/js99999/fs-cil-checkpoints/tree/main)
 
 내려받은 파일은 이 폴더에 `checkpoints_final/<label>/model.pt`로 둔다. export 카드(설정, 원 run, 해시, 지표)는 [record/checkpoints_final/](../record/checkpoints_final/)에 있다. 파일은 fp32 `torch.save` 사전 `{config, state_dict, meta}`이며 `torch.load(path, map_location="cpu", weights_only=True)`로 읽는다.
 

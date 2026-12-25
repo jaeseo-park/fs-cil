@@ -1,90 +1,104 @@
-**FS-CIL · 학습 중 LRU 캐시를 시뮬레이션한 MoE 실험**
+[English](README.md) | [한국어](README.ko.md)
 
-일반 top-2 router로 추론할 때도 expert 재사용이 늘어나도록 학습할 수 있을까? RTX PRO 6000 Blackwell 한 장에서 135M과 350M 모델을 학습해 봤다. 최종 설정은 8쌍 모두에서 캐시 miss율을 절반 이상 줄였다. 350M에서 산문과 코드 PPL의 악화를 각각 1% 이내로 지킨 건 세 쌍 중 한 쌍이었다.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![Hardware: RTX 4060 Ti verified](https://img.shields.io/badge/Hardware-RTX%204060%20Ti%20verified-39744b)](LOCAL_4060TI_BENCH.md)
+[![Weights: Hugging Face](https://img.shields.io/badge/Weights-Hugging%20Face-ffcc4d)](https://huggingface.co/js99999/fs-cil-checkpoints)
 
-**이 저장소는 당시 실험을 기록한다.** 아래 수치는 [당시 평가 기록](record/runs)에서 재집계했다. [수정한 코드](rerun/)로 새로 학습한 결과는 없다. 당시 코드와 보고서에서 발견한 문제, 수치에 미친 영향, 재실험 항목은 [정정 내역](ERRATA.md)에 정리했다. 공개 체크포인트 9개는 RTX 4060 Ti 8GB에서 다시 평가해 기록과 일치함을 확인했다. 같은 GPU에서 실제 expert offloading 속도도 측정했다([로컬 검증](LOCAL_4060TI_BENCH.md), 영문).
+# FS-CIL · Simulating an LRU cache during MoE training
 
-**실험 결과**
+Can a mixture-of-experts model learn to reuse experts while keeping standard top-2 routing at inference? We trained 135M and 350M models on a single RTX PRO 6000 Blackwell. The final configuration cut the cache miss rate by at least half in all 8 seed pairs. At 350M, only one of three pairs kept the perplexity (PPL) increase within 1% on both prose and code.
 
-| 모델 | seed 쌍 | 6칸 miss율 변화 | 8칸 miss율 변화 | 산문 PPL 변화 | 코드 PPL 변화 | 전 조건 통과 |
+This repository preserves the [original experiment](record/). The results below come from the [recorded evaluations](record/runs). No models have been retrained with the [corrected code](rerun/). The [errata](ERRATA.md) document the issues, their impact and what needs to be rerun. We re-evaluated all 9 checkpoints on an RTX 4060 Ti with 8 GB of VRAM and measured [expert offloading speed](LOCAL_4060TI_BENCH.md) on the same GPU.
+
+## Results
+
+| Model | Seed pairs | Miss rate change, 6 slots | Miss rate change, 8 slots | Prose PPL change | Code PPL change | Pairs passing all criteria |
 |---|---:|---:|---:|---:|---:|---:|
 | 135M | 5 | −52.44% | −59.67% | +0.04% | +0.38% | 4/5 |
 | 350M | 3 | −53.54% | −60.18% | +0.32% | +0.91% | 1/3 |
 
-- 각 열의 변화율은 FS-CIL 평균을 같은 크기의 baseline 평균으로 나눈 상대 변화다. 통과 횟수는 같은 seed끼리 비교했다. seed마다 초기화를 바꿨고 데이터 순서는 고정했다.
-- 각 레이어에 32 experts가 있다. 캐시 20% 조건은 반올림해 6칸(18.75%), 25% 조건은 8칸이다. 1,024 입력 토큰마다 빈 캐시로 시작한다. miss율은 expert 요청 단위이며 산문, 코드, 교차 스트림에 같은 가중치를 부여했다.
-- 원 보고서와 로컬 검증 문서의 대표 수치는 교차 스트림 하나의 miss율이다(350M −51.7% / −57.9%). 도메인을 섞지 않은 평가셋에서는 350M 기준으로 산문 −50.9% / −56.6%, 코드 −58.9% / −67.6%다. 산문은 교차 스트림과 비슷하고 코드는 감소 폭이 더 크다.
-- 통과 조건은 두 용량에서 각각 miss율 30% 이상 감소, 산문과 코드 각각 PPL 악화 1% 이하, dead expert 0개다. 원래 과제는 여러 seed의 통과 여부를 어떻게 합칠지 지정하지 않았다. 최종 모델 모두 top-2를 유지했고, 전체 평가에서 배정 비율이 균등치의 10% 미만인 expert는 없었다.
+> **How to read the 135M counts** — **4/5** compares each FS-CIL run with its baseline in a 1:1 seed pairing. The **3/5** in [the benchmark, §3.4](LOCAL_4060TI_BENCH.md#34-comparison-group-rows-with-fewer-seeds-vs-the-all-seed-baseline-mean) and [§5.4](LOCAL_4060TI_BENCH.md#54-differences-from-cacheable-by-design-suram-arxiv260818261-v3-2026-12-15) compares each run with the mean of all baseline seeds. Even the “same-seed” column in §3.4 uses the mean over the matching set of seeds. All runs meet the miss criteria either way. The reference changes which runs pass the code PPL limit.
 
-![동일 seed의 baseline 대비 산문과 코드 PPL 상대 변화. 점선 오른쪽은 1% 한도 초과.](paired.svg)
+- Each percentage compares the FS-CIL mean with the baseline mean at the same model size. Pass counts use individual seed pairs. Seeds varied the initialization while the data order stayed fixed.
+- Each layer has 32 experts. The nominal 20% cache rounds to 6 slots (18.75%), and 25% gives 8 slots. Each sequence of 1,024 input tokens starts with an empty cache. We count misses per expert request and weight prose, code and the mixed stream equally.
+- The original report and the local benchmark highlight the mixed stream alone (350M, −51.7% / −57.9%). On the separate 350M evaluation sets, the changes were −50.9% / −56.6% for prose and −58.9% / −67.6% for code. The reduction was similar for prose and larger for code.
+- A pair passes if misses fall by at least 30% at each capacity, PPL rises by at most 1% on each domain and there are 0 dead experts. The original task left aggregation across seeds unspecified. All final models retained top-2 routing. No expert received less than 10% of its uniform share of assignments over the full evaluation.
 
-350M에서 코드 PPL 변화는 seed 순서대로 −0.055%, +1.573%, +1.222%다. 산문 뒤에 코드 조각을 붙인 별도 평가에서는 코드 구간이 평균 +1.60%였다. 이 구간은 합격 기준과 분리한 진단이다.
+![Prose and code PPL changes relative to the baseline with the same seed. Points right of the dashed line exceed the 1% limit.](paired.svg)
 
-**어떤 방법을 썼나**
+At 350M, code PPL changed by −0.055%, +1.573% and +1.222% in seed order. In a separate diagnostic, code segments following prose averaged +1.60%. This diagnostic did not count toward the pass criteria.
 
-레이어별로 이전 토큰까지 선택한 expert의 마지막 사용 시점을 추적한다. 캐시 안에서 가장 높은 router logit을 `c1`, 캐시 밖에서 두 번째로 높은 값을 `u2`로 두고 다음 항을 학습에 더한다.
+## Method
+
+FS-CIL (Free-Slot Cache-in-the-Loop) tracks when each expert was last selected in each layer, using only previous tokens. Let `c1` be the highest router logit among cached experts and `u2` the second-highest among uncached experts. Training adds the following penalty.
 
 ```text
 penalty = max(0, u2 - c1 + 0.5)
 ```
 
-캐시 밖 1등은 이 항이 직접 누르지 않는다. 캐시 안 1등이 바깥 2등을 충분한 차이로 앞서도록 유도한다. 캐시 상태는 이전 토큰까지만 반영한다. 각 학습 step에서 6칸 또는 8칸을 선택한다. 첫 레이어는 locality loss에서 제외하고, expert별 gradient 평균 제거와 사용량이 낮은 expert에 대한 보조 항을 함께 썼다. 평가에서는 기본 top-2를 사용하고 forward가 끝난 뒤 LRU를 채점한다.
+The penalty leaves the rank-1 uncached expert free. It encourages the rank-1 cached expert to outrank the rank-2 uncached expert by a margin. Each training step uses a cache of 6 or 8 slots. We excluded the first layer from the locality loss, subtracted the mean logit gradient per expert and added an auxiliary loss for underused experts. Evaluation uses standard top-2 routing and scores the LRU cache after the forward pass.
 
-350M 교차 스트림에서 128토큰 동안 선택된 고유 expert 수는 레이어당 29.26개에서 20.69개로 줄었다. 1,024토큰 전체에서는 31.97개에서 30.41개로 바뀌었다. 짧은 구간의 재사용이 늘어나는 패턴이다.
+On the 350M mixed stream, the mean number of distinct experts per layer fell from 29.26 to 20.69 over 128 tokens. Over all 1,024 tokens it fell from 31.97 to 30.41. Most of the extra reuse occurred within short windows.
 
-**RTX 4060 Ti에서 다시 확인한 것**
+## Verification on an RTX 4060 Ti
 
-공개 체크포인트와 평가 데이터로 8GB 소비자 GPU(RTX 4060 Ti, PCIe 4.0 x8, Windows 11)에서 확인했다(2026-12-25). 방법과 전체 표는 [로컬 검증](LOCAL_4060TI_BENCH.md)에 있다. 그 문서의 수치는 모두 `local_4060ti/results/`의 원시 결과에서 생성했다.
+We checked the checkpoints and evaluation data on an 8 GB consumer GPU (RTX 4060 Ti, PCIe 4.0 x8, Windows 11) on 2026-12-25. The [local benchmark](LOCAL_4060TI_BENCH.md) describes the protocol and includes the full tables generated from `local_4060ti/results/`.
 
-- **재현.** 체크포인트 9개의 SHA-256이 export 카드와 일치했다. 수정하지 않은 `eval_frozen.py`로 9개를 모두 다시 평가했다. 학습 머신의 기록과의 차이는 PPL 최대 0.0067%, miss율 최대 0.00008(절대값)이었다.
-- **Router 정밀도.** 학습 중 router는 FP32가 아니라 bf16으로 계산됐다. 보고된 지표에는 영향이 없다. 고정 평가기는 router를 FP32로 계산한다. 재실험용 `--router_fp32`는 `torch.compile`에서도 순전파와 역전파가 모두 FP32다.
-- **두 expert의 동시 hit.** 원 보고서의 ‘둘 다 ~75% hit’는 슬롯별 hit율이었다. 6칸에서 두 expert가 함께 캐시에 있는 비율은 FS-CIL 50.8–54.8%, baseline 15.9–17.0%다. 둘 다 miss인 비율은 baseline 37.5–38.5%에서 FS-CIL 4.6%로 줄었다.
-- **테스트.** 테스트 29개가 모두 통과했다. GPU가 없어 처음에 건너뛰었던 CUDA 테스트 2개도 포함된다.
+- **Reproduction.** All 9 checkpoint SHA-256 hashes matched their export cards. We re-evaluated all 9 with the unchanged `eval_frozen.py`. Including the bf16 conversion of the 350M seed 0 pair, the maximum differences from the training machine were 0.0067% in PPL and 0.00008 in absolute miss rate.
+- **Router precision.** The original report described an FP32 router, but training ran it in bf16. The frozen evaluator uses FP32, so the reported metrics stand. The `--router_fp32` option for reruns uses FP32 in both forward and backward passes, including under `torch.compile`.
+- **Joint hits.** The original report’s “both slots hit ~75%” described per-slot rates. With 6 slots, both experts were cached in 50.8–54.8% of decisions for FS-CIL and 15.9–17.0% for the baseline. Joint misses fell from 37.5–38.5% to 4.6%.
+- **Tests.** All 29 tests passed on this GPU, including the 2 CUDA tests originally skipped without a GPU.
 
-**실제 offloading 속도**
+### Measured offloading speed
 
-350M, seed 0–2 평균이다. expert는 pinned host RAM에 두고, VRAM에는 레이어별 LRU 캐시만 둔다. batch 1로 디코딩한다. 첫 행은 baseline 대비 전송 바이트의 비율이고, 나머지 행은 같은 seed의 baseline 대비 속도 향상이다.
+These are 350M averages over seeds 0–2. Experts reside in pinned host RAM, with only a per-layer LRU expert cache in VRAM. Decoding uses batch size 1. The first row divides baseline bytes by FS-CIL bytes. The remaining rows show speedups over the baseline with the same seed.
 
-| 측정 | 캐시 20% (6칸) | 캐시 25% (8칸) |
+| Measurement | 20% cache (6 slots) | 25% cache (8 slots) |
 |---|---:|---:|
-| 토큰당 전송량 감소 | 1.99배 | 2.28배 |
-| 원 `offload_bench.py`, MoE만 replay (수정 없음) | 1.35배 | 1.37배 |
-| 저오버헤드 엔진, MoE만 replay | 1.69배 | 1.83배 |
-| **저오버헤드 엔진, 전체 모델 디코딩** | **1.42배** (2.77 → 1.95 ms/token) | **1.47배** (2.54 → 1.73 ms/token) |
-| 호스트 구동 엔진, 전체 모델 디코딩 | 1.28배 | 1.27배 |
-| FS-CIL + 캐시 편향 정책(δ = 0.5) vs 일반 baseline | 1.70배 | 1.73배 |
+| Reduction in bytes transferred per token | 1.99× | 2.28× |
+| Original `offload_bench.py`, MoE-only replay (unchanged) | 1.35× | 1.37× |
+| Low-overhead engine, MoE-only replay | 1.69× | 1.83× |
+| **Low-overhead engine, full-model decoding** | **1.42×** (2.77 → 1.95 ms/token) | **1.47×** (2.54 → 1.73 ms/token) |
+| Host-driven engine, full-model decoding | 1.28× | 1.27× |
+| FS-CIL with cache-biased routing (δ = 0.5) vs. plain baseline | 1.70× | 1.73× |
 
-- 저오버헤드 엔진은 LRU를 GPU에서 갱신하고 빠진 expert를 zero-copy로 읽는다. 토큰 하나를 CUDA graph 한 번으로 실행한다. 학습 머신의 1.30배 / 1.32배는 원 `offload_bench.py`를 두 seed로 실행한 결과다.
-- expert 전송은 약 12 GB/s로 PCIe 한계에 붙어 있다. 그래서 바이트가 줄어든 만큼 전송 시간도 줄었다. 하지만 토큰마다 offloading과 무관한 계산(attention, LM head, expert GEMV)에 약 1.04 ms가 든다. 그래서 바이트 감소 2.0–2.3배가 속도 2배로 이어지지 않는다.
-- 이 350M 모델은 expert 전부(540 MiB)가 8GB에 들어간다. 전부 VRAM에 두면 1.04 ms/token으로 어떤 offloading 설정보다 빠르다. 이 측정은 VRAM에 들어가지 않는 모델의 전송 제한 상황을 작은 모델로 재현한 것이다.
-- 캐시 편향 정책은 추론 때만 쓰는 routing 규칙이다. PPL 비용은 원 보고서 §7에 있다.
+- The low-overhead engine updates the LRU cache on the GPU, fetches missing experts via zero-copy reads and runs one CUDA graph per token. The training machine’s 1.30× / 1.32× results used the original `offload_bench.py` with two seeds.
+- Expert transfers run near the PCIe limit at about 12 GB/s. Transfer time falls roughly in proportion to bytes moved. Attention, the LM head and expert GEMVs still take about 1.04 ms per token, so a 2.0–2.3× reduction in bytes falls short of a 2× speedup.
+- All experts in this 350M model (540 MiB) fit in 8 GB. Keeping them in VRAM takes 1.04 ms/token and beats every offloading configuration. The benchmark uses a small model to simulate the transfer bottleneck of a model that exceeds VRAM capacity.
+- Cache-biased routing applies only at inference. The [original report](record/REPORT.md) gives its PPL cost in §7.
 
-**전환 직후 손실의 원인**
+### Why PPL rose after a switch to code
 
-원 보고서는 350M 교차 평가에서 코드 첫 16토큰의 PPL이 +14.1% 나빠진 것을 산문에서 코드로 넘어갈 때의 관성으로 해석했다. RTX 4060 Ti에서 한 truncation control의 결과는 다르다. 교차 스트림의 코드 조각은 대부분 파일 중간에서 잘려 있다. 같은 조각 511개의 앞 문맥만 바꾸면 비용은 산문 뒤 +14.1%, 무관한 코드 뒤 +8.8%, 문맥 없이 +13.6%였다. 원래 앞부분 코드를 붙이면 ±0.0%였다. 실제 파일의 첫 줄부터 시작하는 코드 699개에서는 산문 뒤에 와도 +0.8%였고, 이는 코드의 다른 구간과 비슷하다. 따라서 +14.1%는 전환 관성이 아니라 파일 중간 절단 아티팩트다. 표는 [정정 내역](ERRATA.md) §3에 있다.
+The original report attributed a +14.1% PPL change on the first 16 code tokens in the 350M mixed stream to routing inertia after prose. Most code segments in the stream start mid-file, so we tested the effect of truncation on the RTX 4060 Ti.
 
-**측정 범위**
+For the same 511 fragments, the change was +14.1% after prose, +8.8% after unrelated code and +13.6% without context. Restoring the original preceding code brought it to ±0.0%. For 699 samples starting at the beginning of a real file, the change after prose was +0.8%, similar to later code tokens. The control traces the +14.1% increase to missing mid-file context. See the table in [the errata](ERRATA.md) §3.
 
-- 원래 실험에서 코딩 에이전트가 [과제](record/PROMPT.md)에 따라 구현과 실험을 진행했다. 학습량은 각각 약 120M, 240M 토큰이다. 데이터는 영어 FineWeb-Edu와 Python codeparrot-clean이다. 방법을 고르면서 동일한 검증셋을 여러 번 사용했다.
-- 학습 머신에서는 350M의 두 seed로 host→GPU 복사와 expert FFN만 replay했다. 각각 1.30배, 1.32배 빨라졌다. RTX 4060 Ti에서는 세 seed 모두 전체 모델 생성 속도를 측정했다(위 표). 측정은 batch 1, teacher forcing이다. 실제 NVMe 병목, 여러 요청을 묶는 serving, 한국어 품질은 측정하지 않았다.
-- [Cacheable by Design?](https://arxiv.org/abs/2608.18261)와 관련된 실험이다. expert 수, 데이터, cache 갱신 규칙이 다르므로 직접적인 성능 비교와 신규성 판정은 유보한다.
-- 체크포인트 9개(fp32, 각 0.54–1.40 GB)는 Git에 넣지 않았다. Hugging Face Hub에 올릴 예정이다.
-  - 다운로드: <https://huggingface.co/PLACEHOLDER/fs-cil-checkpoints> (업로드 후 실제 주소로 바꿀 자리)
-  - 받은 파일을 둘 위치와 SHA-256은 [checkpoints_final/README.md](checkpoints_final/README.md)에 있다.
-- 평가 데이터도 Git에 넣지 않았다. [재실험 방법](rerun/README.md)대로 다시 만들고 `rerun/check_data.py`로 기록된 해시와 대조한다. 원 훈련 데이터는 해시 기록이 없어 동일성을 확인할 수 없다.
+## Scope and limitations
 
-**GPU 없이 결과 확인하기**
+- A coding agent implemented and ran the [original task](record/PROMPT.md). Training used about 120M and 240M tokens respectively, drawn from English FineWeb-Edu and Python codeparrot-clean. Method selection reused the same validation sets.
+- On the training machine, replaying host-to-GPU copies and expert FFNs alone for two 350M seeds gave 1.30× and 1.32× speedups at the two capacities. The RTX 4060 Ti benchmark covered full-model decoding for all three seeds with teacher forcing and batch size 1. We did not measure NVMe bottlenecks, batched serving or Korean language quality.
 
-Python 3.9 이상에서 다음 두 명령으로 표를 재집계하고 테스트를 실행할 수 있다. 테스트 29개 중 PyTorch와 BF16 CUDA가 필요한 12개, Bash가 필요한 7개는 환경이 없으면 건너뛴다.
+## Checkpoints and evaluation data
+
+- The 9 checkpoints (fp32, 0.54–1.40 GB each) are excluded from Git.
+  - [Download the checkpoints from Hugging Face](https://huggingface.co/js99999/fs-cil-checkpoints/tree/main).
+  - [Checkpoint instructions](checkpoints_final/README.md) list file locations and SHA-256 hashes.
+- Evaluation data are also excluded from Git. Follow the [rerun instructions](rerun/README.md) to rebuild them and check the recorded hashes with `rerun/check_data.py`. The original training data had no recorded hash, so their identity cannot be verified.
+
+## Reproducing the results
+
+### Without a GPU
+
+Use Python 3.9 or later to re-aggregate the tables and run the tests. Of 29 tests, 12 require PyTorch and a BF16-capable CUDA GPU, and 7 require Bash. Tests with missing prerequisites are skipped.
 
 ```bash
 python audit_moe.py
 python -m unittest discover -s tests -v
 ```
 
-**GPU에서 확인하기**
+### With a GPU
 
-체크포인트와 평가 데이터를 받은 뒤 실행한다. 8GB GPU에서는 `--bs 4`를 쓴다. batch 크기는 지표에 들어가지 않는다.
+After obtaining the checkpoints and evaluation data, use `--bs 4` on an 8 GB GPU. Batch size does not enter the metrics.
 
 ```bash
 python local_4060ti/verify_integrity.py
@@ -92,10 +106,20 @@ python rerun/eval_frozen.py --ckpt checkpoints_final/fscil_350m_s0/model.pt --ou
 python local_4060ti/compare_eval.py record/runs/fs_big_s0/eval.json my_eval.json
 ```
 
-Windows에서는 `PYTHONUTF8=1`을 설정한다. 테스트는 Git Bash에서 실행해야 Bash가 필요한 테스트도 돈다. 로컬 검증 스크립트는 결과를 `local_4060ti/results/`에 덮어쓰므로 `git diff`로 기록과 비교할 수 있다. 속도 측정을 포함한 전체 명령은 [로컬 검증](LOCAL_4060TI_BENCH.md) §6에 있다.
+On Windows, set `PYTHONUTF8=1` and run the tests from Git Bash to include the Bash tests. The local verification scripts can overwrite files in `local_4060ti/results/`. Use `git diff` to compare them with the recorded results. [Benchmark §6](LOCAL_4060TI_BENCH.md#6-reproduce) lists all commands, including timing runs.
 
-[검토용 출력](audit_output.txt) · [원 실험 일지](record/experiment_log.md) · [원 보고서](record/REPORT.md) · [정정 내역](ERRATA.md) · [재실험 방법](rerun/README.md) · [로컬 검증](LOCAL_4060TI_BENCH.md) · [체크포인트](checkpoints_final/README.md)
+## Reference files
 
-그림은 `python plot_paired.py`로 다시 만들 수 있다. 초기 보고서의 그림은 전체 baseline 평균을 기준으로 하므로 이 페이지의 동일 seed 비교와 다를 수 있다.
+[Audit output](audit_output.txt) · [Experiment log](record/experiment_log.md) · [Original report](record/REPORT.md) · [Errata](ERRATA.md) · [Rerun instructions](rerun/README.md) · [Local benchmark](LOCAL_4060TI_BENCH.md) · [Checkpoints](checkpoints_final/README.md)
 
-코드는 [MIT 라이선스](LICENSE)로 공개한다.
+Run `python plot_paired.py` to regenerate the figure. The original report’s plots use the overall baseline mean, so they can differ from the paired comparisons here.
+
+## Related Work
+
+The negative result in Suram’s [*Cacheable by Design?* (arXiv:2608.18261)](https://arxiv.org/abs/2608.18261) motivated this experiment. Locality training reduced cache misses, but no configuration met the preregistered criteria for both misses and PPL. FS-CIL asks whether using the cache state directly during training changes that trade-off.
+
+Suram used 16 experts per layer and 3 domains. FS-CIL uses 32 experts and 2 domains. Suram’s loss rewards overlap between adjacent routing distributions and the evaluation measures LRU misses over a long stream. FS-CIL uses a hinge loss on simulated LRU state and starts each evaluation sequence with an empty cache. Given the differences in loss, cache protocol and quality criteria, we defer direct performance comparisons and any claim of novelty. See the [comparison table in benchmark §5.4](LOCAL_4060TI_BENCH.md#54-differences-from-cacheable-by-design-suram-arxiv260818261-v3-2026-12-15).
+
+## License
+
+The code is available under the [MIT license](LICENSE).
