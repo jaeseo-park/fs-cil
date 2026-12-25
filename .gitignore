@@ -34,3 +34,6 @@ data/
 # local outputs of the documented commands
 /my_eval.json
 /my_offload.json
+
+# Local IDE settings
+/.idea/
