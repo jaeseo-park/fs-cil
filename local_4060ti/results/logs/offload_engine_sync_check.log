@@ -1,0 +1,55 @@
+{
+ "gpu_smi": "NVIDIA GeForce RTX 4060 Ti, 610.88, 4, 8, 8188 MiB, 3105 MHz, 9001 MHz",
+ "cpu": "13th Gen Intel(R) Core(TM) i5-13400F",
+ "ram": "32 GB",
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.3",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "triton": "3.8.0"
+}
+PCIe: {
+ "dma_h2d_256MiB_GBps": 12.884551431532326,
+ "dma_d2h_256MiB_GBps": 11.385866081236417,
+ "dma_expert_sync_us": 133.15099999696636,
+ "dma_expert_sync_GBps": 11.074344165898832,
+ "dma_expert_async_us": 116.09700003949305,
+ "dma_expert_async_GBps": 12.701103383363865,
+ "zerocopy_2experts_GBps_by_block_x_warps": {
+  "128x1": 12.463923080371156,
+  "128x2": 12.555510854942476,
+  "128x4": 12.594438431804491,
+  "128x8": 12.709450680984675,
+  "256x1": 12.38062253319765,
+  "256x2": 12.46115817466128,
+  "256x4": 12.522244231794014,
+  "256x8": 12.40945756272532,
+  "512x1": 12.10903850225914,
+  "512x2": 12.405203329654269,
+  "512x4": 11.597239424381222,
+  "512x8": 11.333179618034036,
+  "1024x1": 10.826292614324723,
+  "1024x2": 11.580026150379705,
+  "1024x4": 12.321756479200385,
+  "1024x8": 12.395687537470051,
+  "2048x1": 12.163526579115981,
+  "2048x2": 12.074581765072395,
+  "2048x4": 12.297658786377049,
+  "2048x8": 12.244557328070005
+ },
+ "zerocopy_best": {
+  "config": "128x8",
+  "GBps": 12.709450680984675
+ }
+}
+baseline_350m_s0   resident   r=None d=0.0: 1.046 ms/tok (seq0 1.048, seq0 sync 1.068) loads/tok 0.00 MB/tok 0.00 lru_exact=None ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   zc         r=0.2 d=0.0: 2.778 ms/tok (seq0 2.653, seq0 sync 2.662) loads/tok 14.51 MB/tok 20.40 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   zc         r=0.25 d=0.0: 2.569 ms/tok (seq0 2.439, seq0 sync 2.515) loads/tok 12.54 MB/tok 17.64 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   dma        r=0.2 d=0.0: 3.955 ms/tok (seq0 3.787, seq0 sync 3.790) loads/tok 14.51 MB/tok 20.40 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   dma        r=0.25 d=0.0: 3.846 ms/tok (seq0 3.629, seq0 sync 3.451) loads/tok 12.54 MB/tok 17.64 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+fscil_350m_s0      resident   r=None d=0.0: 1.040 ms/tok (seq0 1.033, seq0 sync 1.049) loads/tok 0.00 MB/tok 0.00 lru_exact=None ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      zc         r=0.2 d=0.0: 1.929 ms/tok (seq0 1.848, seq0 sync 1.872) loads/tok 7.17 MB/tok 10.09 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      zc         r=0.25 d=0.0: 1.729 ms/tok (seq0 1.695, seq0 sync 1.688) loads/tok 5.45 MB/tok 7.66 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      dma        r=0.2 d=0.0: 2.925 ms/tok (seq0 2.843, seq0 sync 2.850) loads/tok 7.17 MB/tok 10.09 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      dma        r=0.25 d=0.0: 2.692 ms/tok (seq0 2.632, seq0 sync 2.611) loads/tok 5.45 MB/tok 7.66 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+-> local_4060ti/results/offload_engine_sync_check.json

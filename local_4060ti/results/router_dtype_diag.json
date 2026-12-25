@@ -1,0 +1,391 @@
+{
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "gpu": "NVIDIA GeForce RTX 4060 Ti",
+ "A_eager_as_trained": {
+  "compiled": false,
+  "variant": "legacy",
+  "router_fp32_flag": false,
+  "loss": 10.934974670410156,
+  "rl_dtype_returned_by_model": "torch.bfloat16",
+  "rl_bf16_representable_frac": 1.0,
+  "router_weight_dtype": "torch.float32",
+  "router_grad_dtype": "torch.float32",
+  "router_grad_bf16_representable_frac": 1.0,
+  "seconds": 0.9679667949676514,
+  "route_call_layer3": {
+   "x_dtype_in": "torch.float32",
+   "autocast_enabled": true,
+   "autocast_dtype": "torch.bfloat16",
+   "logits_dtype_out": "torch.bfloat16",
+   "logits_bf16_representable_frac": 1.0,
+   "max_abs_diff_vs_strict_fp32": 0.006763458251953125,
+   "top1_mismatch_vs_strict_fp32": 0.005859375,
+   "top2set_mismatch_vs_strict_fp32": 0.010498046875,
+   "aten_ops": [
+    {
+     "op": "aten._to_copy.default",
+     "in": [
+      "float32"
+     ],
+     "out": [
+      "bfloat16"
+     ]
+    },
+    {
+     "op": "aten._to_copy.default",
+     "in": [
+      "float32"
+     ],
+     "out": [
+      "bfloat16"
+     ]
+    },
+    {
+     "op": "aten.t.default",
+     "in": [
+      "bfloat16"
+     ],
+     "out": [
+      "bfloat16"
+     ]
+    },
+    {
+     "op": "aten.view.default",
+     "in": [
+      "bfloat16"
+     ],
+     "out": [
+      "bfloat16"
+     ]
+    },
+    {
+     "op": "aten.mm.default",
+     "in": [
+      "bfloat16",
+      "bfloat16"
+     ],
+     "out": [
+      "bfloat16"
+     ]
+    },
+    {
+     "op": "aten._unsafe_view.default",
+     "in": [
+      "bfloat16"
+     ],
+     "out": [
+      "bfloat16"
+     ]
+    }
+   ]
+  },
+  "all_layers_logits_dtype": [
+   "torch.bfloat16"
+  ],
+  "all_layers_top2set_mismatch_vs_strict_fp32": [
+   0.01123046875,
+   0.008056640625,
+   0.00830078125,
+   0.010498046875,
+   0.007080078125,
+   0.0068359375,
+   0.0107421875,
+   0.00830078125
+  ]
+ },
+ "C_eager_router_fp32": {
+  "compiled": false,
+  "variant": "fp32_function",
+  "router_fp32_flag": true,
+  "loss": 10.935306549072266,
+  "rl_dtype_returned_by_model": "torch.float32",
+  "rl_bf16_representable_frac": 2.574920654296875e-05,
+  "router_weight_dtype": "torch.float32",
+  "router_grad_dtype": "torch.float32",
+  "router_grad_bf16_representable_frac": 6.103515625e-05,
+  "seconds": 0.3157060146331787,
+  "route_call_layer3": {
+   "x_dtype_in": "torch.float32",
+   "autocast_enabled": true,
+   "autocast_dtype": "torch.bfloat16",
+   "logits_dtype_out": "torch.float32",
+   "logits_bf16_representable_frac": 3.814697265625e-05,
+   "max_abs_diff_vs_strict_fp32": 0.0006273617036640644,
+   "top1_mismatch_vs_strict_fp32": 0.00048828125,
+   "top2set_mismatch_vs_strict_fp32": 0.000732421875,
+   "aten_ops": [
+    {
+     "op": "aten.t.default",
+     "in": [
+      "float32"
+     ],
+     "out": [
+      "float32"
+     ]
+    },
+    {
+     "op": "aten.view.default",
+     "in": [
+      "float32"
+     ],
+     "out": [
+      "float32"
+     ]
+    },
+    {
+     "op": "aten.mm.default",
+     "in": [
+      "float32",
+      "float32"
+     ],
+     "out": [
+      "float32"
+     ]
+    },
+    {
+     "op": "aten._unsafe_view.default",
+     "in": [
+      "float32"
+     ],
+     "out": [
+      "float32"
+     ]
+    }
+   ]
+  },
+  "all_layers_logits_dtype": [
+   "torch.float32"
+  ],
+  "all_layers_top2set_mismatch_vs_strict_fp32": [
+   0.000244140625,
+   0.00048828125,
+   0.000244140625,
+   0.000732421875,
+   0.0009765625,
+   0.000732421875,
+   0.00048828125,
+   0.0009765625
+  ]
+ },
+ "E_eager_autocast_off": {
+  "compiled": false,
+  "variant": "autocast_off",
+  "router_fp32_flag": false,
+  "loss": 10.935306549072266,
+  "rl_dtype_returned_by_model": "torch.float32",
+  "rl_bf16_representable_frac": 2.574920654296875e-05,
+  "router_weight_dtype": "torch.float32",
+  "router_grad_dtype": "torch.float32",
+  "router_grad_bf16_representable_frac": 6.103515625e-05,
+  "seconds": 0.21832680702209473,
+  "route_call_layer3": {
+   "x_dtype_in": "torch.float32",
+   "autocast_enabled": true,
+   "autocast_dtype": "torch.bfloat16",
+   "logits_dtype_out": "torch.float32",
+   "logits_bf16_representable_frac": 3.814697265625e-05,
+   "max_abs_diff_vs_strict_fp32": 0.0006273617036640644,
+   "top1_mismatch_vs_strict_fp32": 0.00048828125,
+   "top2set_mismatch_vs_strict_fp32": 0.000732421875,
+   "aten_ops": [
+    {
+     "op": "aten.t.default",
+     "in": [
+      "float32"
+     ],
+     "out": [
+      "float32"
+     ]
+    },
+    {
+     "op": "aten.view.default",
+     "in": [
+      "float32"
+     ],
+     "out": [
+      "float32"
+     ]
+    },
+    {
+     "op": "aten.mm.default",
+     "in": [
+      "float32",
+      "float32"
+     ],
+     "out": [
+      "float32"
+     ]
+    },
+    {
+     "op": "aten._unsafe_view.default",
+     "in": [
+      "float32"
+     ],
+     "out": [
+      "float32"
+     ]
+    }
+   ]
+  },
+  "all_layers_logits_dtype": [
+   "torch.float32"
+  ],
+  "all_layers_top2set_mismatch_vs_strict_fp32": [
+   0.000244140625,
+   0.00048828125,
+   0.000244140625,
+   0.000732421875,
+   0.0009765625,
+   0.000732421875,
+   0.00048828125,
+   0.0009765625
+  ]
+ },
+ "B_compiled_as_trained": {
+  "compiled": true,
+  "variant": "legacy",
+  "router_fp32_flag": false,
+  "loss": 10.934812545776367,
+  "rl_dtype_returned_by_model": "torch.bfloat16",
+  "rl_bf16_representable_frac": 1.0,
+  "router_weight_dtype": "torch.float32",
+  "router_grad_dtype": "torch.float32",
+  "router_grad_bf16_representable_frac": 1.0,
+  "seconds": 3.5333151817321777
+ },
+ "B_compiled_router_fp32": {
+  "compiled": true,
+  "variant": "fp32_function",
+  "router_fp32_flag": true,
+  "loss": 10.93527603149414,
+  "rl_dtype_returned_by_model": "torch.float32",
+  "rl_bf16_representable_frac": 1.33514404296875e-05,
+  "router_weight_dtype": "torch.float32",
+  "router_grad_dtype": "torch.float32",
+  "router_grad_bf16_representable_frac": 0.0,
+  "seconds": 7.193428993225098
+ },
+ "E_compiled_autocast_off": {
+  "compiled": true,
+  "variant": "autocast_off",
+  "router_fp32_flag": false,
+  "loss": 10.93527603149414,
+  "rl_dtype_returned_by_model": "torch.float32",
+  "rl_bf16_representable_frac": 1.33514404296875e-05,
+  "router_weight_dtype": "torch.float32",
+  "router_grad_dtype": "torch.float32",
+  "router_grad_bf16_representable_frac": 1.0,
+  "seconds": 1.9149417877197266
+ },
+ "D_checkpoints": [
+  {
+   "ckpt": "checkpoints_final/baseline_350m_s0/model.pt",
+   "n_tokens": 16384,
+   "top1_bf16_vs_fp32_per_layer": [
+    0.0006103515625,
+    0.00250244140625,
+    0.001220703125,
+    0.0028076171875,
+    0.00244140625,
+    0.0030517578125,
+    0.00274658203125,
+    0.001953125,
+    0.00225830078125,
+    0.00177001953125,
+    0.00262451171875,
+    0.0013427734375
+   ],
+   "top1_bf16_vs_fp32_mean": 0.0021107991536458335,
+   "top2_bf16_vs_fp32_per_layer": [
+    0.02813720703125,
+    0.02130126953125,
+    0.01617431640625,
+    0.01409912109375,
+    0.01513671875,
+    0.01507568359375,
+    0.01129150390625,
+    0.01043701171875,
+    0.00909423828125,
+    0.01214599609375,
+    0.012451171875,
+    0.017333984375
+   ],
+   "top2_bf16_vs_fp32_mean": 0.015223185221354166,
+   "top2_tf32_vs_fp32_per_layer": [
+    0.00079345703125,
+    0.00067138671875,
+    0.001220703125,
+    0.000244140625,
+    0.00042724609375,
+    0.000244140625,
+    0.00042724609375,
+    0.0003662109375,
+    0.00042724609375,
+    0.00054931640625,
+    0.00042724609375,
+    0.0006103515625
+   ],
+   "top2_tf32_vs_fp32_mean": 0.0005340576171875,
+   "max_abs_logit_diff_bf16_vs_fp32": 0.0384521484375,
+   "miss@20_bf16_routing": 0.6171315908432007,
+   "miss@25_bf16_routing": 0.5338694453239441,
+   "miss@20_fp32_routing": 0.6173019409179688,
+   "miss@25_fp32_routing": 0.5340601801872253
+  },
+  {
+   "ckpt": "checkpoints_final/fscil_350m_s0/model.pt",
+   "n_tokens": 16384,
+   "top1_bf16_vs_fp32_per_layer": [
+    0.00018310546875,
+    0.00286865234375,
+    0.0020751953125,
+    0.003173828125,
+    0.003173828125,
+    0.00311279296875,
+    0.002685546875,
+    0.0020751953125,
+    0.00201416015625,
+    0.00225830078125,
+    0.002197265625,
+    0.00152587890625
+   ],
+   "top1_bf16_vs_fp32_mean": 0.0022786458333333335,
+   "top2_bf16_vs_fp32_per_layer": [
+    0.02410888671875,
+    0.0087890625,
+    0.008544921875,
+    0.0086669921875,
+    0.0086669921875,
+    0.010498046875,
+    0.00872802734375,
+    0.00885009765625,
+    0.009033203125,
+    0.00830078125,
+    0.008544921875,
+    0.00787353515625
+   ],
+   "top2_bf16_vs_fp32_mean": 0.010050455729166666,
+   "top2_tf32_vs_fp32_per_layer": [
+    0.0006103515625,
+    0.00048828125,
+    0.00054931640625,
+    0.00030517578125,
+    0.0003662109375,
+    0.00054931640625,
+    0.000244140625,
+    0.00067138671875,
+    0.0003662109375,
+    0.000244140625,
+    0.00042724609375,
+    0.00054931640625
+   ],
+   "top2_tf32_vs_fp32_mean": 0.0004475911458333333,
+   "max_abs_logit_diff_bf16_vs_fp32": 0.09786605834960938,
+   "miss@20_bf16_routing": 0.30615234375,
+   "miss@25_bf16_routing": 0.2309926450252533,
+   "miss@20_fp32_routing": 0.30610403418540955,
+   "miss@25_fp32_routing": 0.2309010922908783
+  }
+ ]
+}

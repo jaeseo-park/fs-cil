@@ -1,0 +1,9 @@
+baseline_small_s0    C=6 layers 1+: top-1 hit 0.444  top-2 hit 0.330  both hit 0.159  both miss 0.385  (2nd gate 0.283)
+fscil_small_s0       C=6 layers 1+: top-1 hit 0.750  top-2 hit 0.752  both hit 0.548  both miss 0.046  (2nd gate 0.286)
+baseline_350m_s0     C=6 layers 1+: top-1 hit 0.447  top-2 hit 0.345  both hit 0.170  both miss 0.377  (2nd gate 0.278)
+fscil_350m_s0        C=6 layers 1+: top-1 hit 0.721  top-2 hit 0.760  both hit 0.527  both miss 0.046  (2nd gate 0.277)
+baseline_350m_s1     C=6 layers 1+: top-1 hit 0.446  top-2 hit 0.345  both hit 0.167  both miss 0.375  (2nd gate 0.275)
+fscil_350m_s1        C=6 layers 1+: top-1 hit 0.697  top-2 hit 0.766  both hit 0.508  both miss 0.046  (2nd gate 0.270)
+baseline_350m_s2     C=6 layers 1+: top-1 hit 0.448  top-2 hit 0.347  both hit 0.170  both miss 0.375  (2nd gate 0.276)
+fscil_350m_s2        C=6 layers 1+: top-1 hit 0.720  top-2 hit 0.764  both hit 0.530  both miss 0.046  (2nd gate 0.278)
+-> local_4060ti\results\joint_hit.json

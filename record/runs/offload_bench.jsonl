@@ -1,0 +1,8 @@
+{"ckpt": "ckpt/base_big_s0/model.pt", "ratio": 0.2, "slots": 6, "tokens": 2048, "expert_loads_per_token": 14.51220703125, "ms_per_token_moe": 2.0247610518708825, "MB_per_token": 20.407791137695312}
+{"ckpt": "ckpt/fs_big_s0/model.pt", "ratio": 0.2, "slots": 6, "tokens": 2048, "expert_loads_per_token": 7.17529296875, "ms_per_token_moe": 1.5646441606804729, "MB_per_token": 10.090255737304688}
+{"ckpt": "ckpt/base_big_s1/model.pt", "ratio": 0.2, "slots": 6, "tokens": 2048, "expert_loads_per_token": 14.50927734375, "ms_per_token_moe": 2.0426069386303425, "MB_per_token": 20.403671264648438}
+{"ckpt": "ckpt/fs_big_s1/model.pt", "ratio": 0.2, "slots": 6, "tokens": 2048, "expert_loads_per_token": 7.38623046875, "ms_per_token_moe": 1.57356436830014, "MB_per_token": 10.386886596679688}
+{"ckpt": "ckpt/base_big_s0/model.pt", "ratio": 0.25, "slots": 8, "tokens": 2048, "expert_loads_per_token": 12.5498046875, "ms_per_token_moe": 1.8743586260825396, "MB_per_token": 17.648162841796875}
+{"ckpt": "ckpt/fs_big_s0/model.pt", "ratio": 0.25, "slots": 8, "tokens": 2048, "expert_loads_per_token": 5.44873046875, "ms_per_token_moe": 1.418369822204113, "MB_per_token": 7.6622772216796875}
+{"ckpt": "ckpt/base_big_s1/model.pt", "ratio": 0.25, "slots": 8, "tokens": 2048, "expert_loads_per_token": 12.45849609375, "ms_per_token_moe": 1.9261377165094018, "MB_per_token": 17.519760131835938}
+{"ckpt": "ckpt/fs_big_s1/model.pt", "ratio": 0.25, "slots": 8, "tokens": 2048, "expert_loads_per_token": 5.5634765625, "ms_per_token_moe": 1.461179694160819, "MB_per_token": 7.823638916015625}

@@ -1,0 +1,9 @@
+== fs_det_b2_s1 | {"name": "fs_det_b2_s1", "size": "small", "seed": 1, "data_seed": 0, "tokens": 120000000.0, "bs": 64, "accum": 1, "lr": 0.002, "min_lr_frac": 0.1, "warmup": 200, "wd": 0.1, "cf": 4.0, "lb": 0.01, "lb_scope": "batch", "zloss": 0.001, "lb_layer0": 0.0, "floor_coef": 0.05, "floor_tau": 0.3, "cache_coef": 0.2, "cache_C": "6,8", "cache_kind": "freemax", "cache_margin": 0.5, "cache_doc_reset": false, "cache_free": 1, "cache_cap": 0.0, "cache2_coef": 0.0, "cache2_kind": "hinge", "cache2_free": 0, "cache2_margin": 0.5, "center": true, "loc_detach": true, "tv_coef": 0.0, "prev_coef": 0.0, "win_coef": 0.0, "win_W": 128, "win_m": 6, "win_kind": "topm", "loc_start": 0.1, "loc_ramp": 0.2, "loc_end": 1.0, "layers": "1-7", "bias_balance": 0.0, "bias_mode": "sign", "no_compile": false, "no_eval": false, "log_every": 50, "stat_every": 250}
+params total 134.9M active 40.6M | steps 1831 tok/step 65536
+step 0/1831 lr 1.00e-05 wloc 0.00 loss 10.9182 drop 0.0213 lb 0.0117 z 0.0127 floor -0.0052 gn 6.49 tok/s 30K el 2s
+  [route] step 0 miss6 0.197 miss8 0.150 switch 0.724 load_min/max 0.02/5.37
+step 50/1831 lr 5.10e-04 wloc 0.00 loss 7.1862 drop 0.1144 lb 0.0123 z 0.0115 floor -0.0107 gn 0.76 tok/s 278K el 14s
+step 100/1831 lr 1.01e-03 wloc 0.00 loss 6.1234 drop 0.0000 lb 0.0109 z 0.0101 floor -0.0026 gn 0.48 tok/s 277K el 26s
+step 150/1831 lr 1.51e-03 wloc 0.00 loss 5.8908 drop 0.0000 lb 0.0109 z 0.0080 floor -0.0008 gn 1.16 tok/s 277K el 38s
+step 200/1831 lr 2.00e-03 wloc 0.05 loss 5.5099 drop 0.0000 lb 0.0110 z 0.0062 floor -0.0007 cache 0.0032 gn 0.39 tok/s 275K el 50s
+Terminated

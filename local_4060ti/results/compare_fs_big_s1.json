@@ -1,0 +1,32 @@
+{
+ "ref": "runs/fs_big_s1/eval.json",
+ "local": [
+  "local_4060ti/results/eval_fscil_350m_s1_fp32.json"
+ ],
+ "checks": [
+  {
+   "file": "local_4060ti/results/eval_fscil_350m_s1_fp32.json",
+   "prose_ppl_rel_diff_pct": -0.00077378636738068,
+   "prose_miss@15_abs_diff": 3.4372011820105186e-06,
+   "prose_miss@20_abs_diff": 8.483727773067606e-06,
+   "prose_miss@25_abs_diff": 9.973843892424616e-06,
+   "prose_miss@35_abs_diff": 9.238719940185547e-06,
+   "code_ppl_rel_diff_pct": -0.0014659317329246413,
+   "code_miss@15_abs_diff": 9.13937886592997e-07,
+   "code_miss@20_abs_diff": -4.669030507414851e-06,
+   "code_miss@25_abs_diff": -9.159247080475774e-06,
+   "code_miss@35_abs_diff": -2.3047129313058523e-06,
+   "cross_ppl_rel_diff_pct": 0.0018795197505916406,
+   "cross_miss@15_abs_diff": -3.298123677553111e-06,
+   "cross_miss@20_abs_diff": 2.2649765014648438e-06,
+   "cross_miss@25_abs_diff": 3.5762786865234375e-06,
+   "cross_miss@35_abs_diff": -2.185503641755071e-06,
+   "dead_experts_ref": 0,
+   "dead_experts_local": 0,
+   "eval_frozen_sha256_same": true,
+   "data_sha256_same": true,
+   "max_abs_ppl_rel_diff_pct": 0.0018795197505916406,
+   "max_abs_miss_diff": 9.973843892424616e-06
+  }
+ ]
+}

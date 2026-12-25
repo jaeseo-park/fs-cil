@@ -1,0 +1,433 @@
+{
+ "env": {
+  "gpu_smi": "NVIDIA GeForce RTX 4060 Ti, 610.88, 4, 8, 8188 MiB, 3105 MHz, 9001 MHz",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13400F",
+  "ram": "32 GB",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.3",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "triton": "3.8.0"
+ },
+ "gpu_state_start": "2 %, 843 MiB, 1, 8, 210 MHz, 46, 14.28 W",
+ "args": {
+  "models": "baseline_350m_s0,fscil_350m_s0",
+  "seqs": 4,
+  "tokens": 512,
+  "repeats": 3,
+  "modes": "resident,zc,dma",
+  "ratios": "0.20,0.25",
+  "deltas": "0",
+  "fetch": "auto",
+  "out": "local_4060ti/results/offload_engine_sync_check.json"
+ },
+ "results": [
+  {
+   "model": "baseline_350m_s0",
+   "mode": "resident",
+   "ratio": null,
+   "delta": 0.0,
+   "slots": null,
+   "tokens": 2048,
+   "ppl_engine": 24.165410147093066,
+   "ppl_reference_eval_frozen_bf16": 24.203320160825257,
+   "ppl_rel_diff_pct": -0.15663145998271455,
+   "routing_top2_agreement_vs_reference": 0.9953206380208334,
+   "ms_per_token_runs": [
+    1.0453267089758356,
+    1.04558027344126,
+    1.047883740241673
+   ],
+   "ms_per_token": 1.04558027344126,
+   "tok_per_s": 956.4067201734362,
+   "ms_per_token_seq0_runs": [
+    1.0393382812310392,
+    1.047592382832363,
+    1.068079101571584
+   ],
+   "ms_per_token_sync_each_runs": [
+    1.0679884765636416,
+    1.0561837890747938,
+    1.108898632793398
+   ],
+   "ms_per_token_sync_each": 1.0679884765636416,
+   "ms_per_token_seq0_nosync": 1.047592382832363,
+   "wall_s": 10.437777996063232
+  },
+  {
+   "model": "baseline_350m_s0",
+   "mode": "zc",
+   "ratio": 0.2,
+   "delta": 0.0,
+   "slots": 6,
+   "tokens": 2048,
+   "misses_engine": 29714,
+   "misses_lru_simulator": 29714,
+   "lru_exact": true,
+   "expert_loads_per_token": 14.5087890625,
+   "miss_rate": 0.6045328776041666,
+   "MB_per_token": 20.402984619140625,
+   "ppl_engine": 24.165410147093066,
+   "ppl_reference_eval_frozen_bf16": 24.203320160825257,
+   "ppl_rel_diff_pct": -0.15663145998271455,
+   "routing_top2_agreement_vs_reference": 0.9953206380208334,
+   "ms_per_token_runs": [
+    2.777378125003338,
+    2.7776807128887526,
+    2.778917724612029
+   ],
+   "ms_per_token": 2.7776807128887526,
+   "tok_per_s": 360.01258004920686,
+   "ms_per_token_seq0_runs": [
+    2.652904101552167,
+    2.6553583984423312,
+    2.6359759765455237
+   ],
+   "ms_per_token_sync_each_runs": [
+    2.6588308593886723,
+    2.6966507812744567,
+    2.661991601542013
+   ],
+   "ms_per_token_sync_each": 2.661991601542013,
+   "ms_per_token_seq0_nosync": 2.652904101552167,
+   "wall_s": 27.226937532424927
+  },
+  {
+   "model": "baseline_350m_s0",
+   "mode": "zc",
+   "ratio": 0.25,
+   "delta": 0.0,
+   "slots": 8,
+   "tokens": 2048,
+   "misses_engine": 25688,
+   "misses_lru_simulator": 25688,
+   "lru_exact": true,
+   "expert_loads_per_token": 12.54296875,
+   "miss_rate": 0.5226236979166666,
+   "MB_per_token": 17.6385498046875,
+   "ppl_engine": 24.165410147093066,
+   "ppl_reference_eval_frozen_bf16": 24.203320160825257,
+   "ppl_rel_diff_pct": -0.15663145998271455,
+   "routing_top2_agreement_vs_reference": 0.9953206380208334,
+   "ms_per_token_runs": [
+    2.555451025386901,
+    2.5732448730479973,
+    2.56909760742019
+   ],
+   "ms_per_token": 2.56909760742019,
+   "tok_per_s": 389.2417310699883,
+   "ms_per_token_seq0_runs": [
+    2.41570214842568,
+    2.458858203112868,
+    2.439197851543895
+   ],
+   "ms_per_token_sync_each_runs": [
+    2.5614722656257527,
+    2.5145712890832783,
+    2.4677517578197694
+   ],
+   "ms_per_token_sync_each": 2.5145712890832783,
+   "ms_per_token_seq0_nosync": 2.439197851543895,
+   "wall_s": 25.16157364845276
+  },
+  {
+   "model": "baseline_350m_s0",
+   "mode": "dma",
+   "ratio": 0.2,
+   "delta": 0.0,
+   "slots": 6,
+   "tokens": 2048,
+   "misses_engine": 29714,
+   "misses_lru_simulator": 29714,
+   "lru_exact": true,
+   "expert_loads_per_token": 14.5087890625,
+   "miss_rate": 0.6045328776041666,
+   "MB_per_token": 20.402984619140625,
+   "ppl_engine": 24.165410147093066,
+   "ppl_reference_eval_frozen_bf16": 24.203320160825257,
+   "ppl_rel_diff_pct": -0.15663145998271455,
+   "routing_top2_agreement_vs_reference": 0.9953206380208334,
+   "ms_per_token_runs": [
+    3.9547505859474086,
+    3.920307031243908,
+    3.9987133300698474
+   ],
+   "ms_per_token": 3.9547505859474086,
+   "tok_per_s": 252.8604467632787,
+   "ms_per_token_seq0_runs": [
+    3.792096093775399,
+    3.7626455078054732,
+    3.786533593739705
+   ],
+   "ms_per_token_sync_each_runs": [
+    3.9295246093900005,
+    3.759552343751693,
+    3.790260937506673
+   ],
+   "ms_per_token_sync_each": 3.790260937506673,
+   "ms_per_token_seq0_nosync": 3.786533593739705,
+   "wall_s": 38.58665347099304
+  },
+  {
+   "model": "baseline_350m_s0",
+   "mode": "dma",
+   "ratio": 0.25,
+   "delta": 0.0,
+   "slots": 8,
+   "tokens": 2048,
+   "misses_engine": 25688,
+   "misses_lru_simulator": 25688,
+   "lru_exact": true,
+   "expert_loads_per_token": 12.54296875,
+   "miss_rate": 0.5226236979166666,
+   "MB_per_token": 17.6385498046875,
+   "ppl_engine": 24.165410147093066,
+   "ppl_reference_eval_frozen_bf16": 24.203320160825257,
+   "ppl_rel_diff_pct": -0.15663145998271455,
+   "routing_top2_agreement_vs_reference": 0.9953206380208334,
+   "ms_per_token_runs": [
+    3.8458519531303637,
+    3.866070166019142,
+    3.6010323242194886
+   ],
+   "ms_per_token": 3.8458519531303637,
+   "tok_per_s": 260.02040957037923,
+   "ms_per_token_seq0_runs": [
+    3.6294363281399455,
+    4.402598632822219,
+    3.4441878906079637
+   ],
+   "ms_per_token_sync_each_runs": [
+    3.4511181640368704,
+    3.613821679692819,
+    3.4466091796900855
+   ],
+   "ms_per_token_sync_each": 3.4511181640368704,
+   "ms_per_token_seq0_nosync": 3.6294363281399455,
+   "wall_s": 36.44949436187744
+  },
+  {
+   "model": "fscil_350m_s0",
+   "mode": "resident",
+   "ratio": null,
+   "delta": 0.0,
+   "slots": null,
+   "tokens": 2048,
+   "ppl_engine": 25.279441983797,
+   "ppl_reference_eval_frozen_bf16": 25.295807811211592,
+   "ppl_rel_diff_pct": -0.06469778524857972,
+   "routing_top2_agreement_vs_reference": 0.9957275390625,
+   "ms_per_token_runs": [
+    1.031475585939745,
+    1.040572900386394,
+    1.040346875001319
+   ],
+   "ms_per_token": 1.040346875001319,
+   "tok_per_s": 961.2178630312435,
+   "ms_per_token_seq0_runs": [
+    1.0308871093798189,
+    1.0336296874982054,
+    1.0329335937626638
+   ],
+   "ms_per_token_sync_each_runs": [
+    1.049110156259303,
+    1.049171289082551,
+    1.0524802734437344
+   ],
+   "ms_per_token_sync_each": 1.049171289082551,
+   "ms_per_token_seq0_nosync": 1.0329335937626638,
+   "wall_s": 10.195658445358276
+  },
+  {
+   "model": "fscil_350m_s0",
+   "mode": "zc",
+   "ratio": 0.2,
+   "delta": 0.0,
+   "slots": 6,
+   "tokens": 2048,
+   "misses_engine": 14691,
+   "misses_lru_simulator": 14691,
+   "lru_exact": true,
+   "expert_loads_per_token": 7.17333984375,
+   "miss_rate": 0.29888916015625,
+   "MB_per_token": 10.087509155273438,
+   "ppl_engine": 25.279441983797,
+   "ppl_reference_eval_frozen_bf16": 25.295807811211592,
+   "ppl_rel_diff_pct": -0.06469778524857972,
+   "routing_top2_agreement_vs_reference": 0.9957275390625,
+   "ms_per_token_runs": [
+    1.9348366699176722,
+    1.9286388183488157,
+    1.9288632812504147
+   ],
+   "ms_per_token": 1.9288632812504147,
+   "tok_per_s": 518.4400624557148,
+   "ms_per_token_seq0_runs": [
+    1.8756126953292096,
+    1.8469068359365792,
+    1.848361718742808
+   ],
+   "ms_per_token_sync_each_runs": [
+    1.86783730470097,
+    1.9008755859317716,
+    1.8718445312515541
+   ],
+   "ms_per_token_sync_each": 1.8718445312515541,
+   "ms_per_token_seq0_nosync": 1.848361718742808,
+   "wall_s": 18.87666654586792
+  },
+  {
+   "model": "fscil_350m_s0",
+   "mode": "zc",
+   "ratio": 0.25,
+   "delta": 0.0,
+   "slots": 8,
+   "tokens": 2048,
+   "misses_engine": 11154,
+   "misses_lru_simulator": 11154,
+   "lru_exact": true,
+   "expert_loads_per_token": 5.4462890625,
+   "miss_rate": 0.2269287109375,
+   "MB_per_token": 7.658843994140625,
+   "ppl_engine": 25.279441983797,
+   "ppl_reference_eval_frozen_bf16": 25.295807811211592,
+   "ppl_rel_diff_pct": -0.06469778524857972,
+   "routing_top2_agreement_vs_reference": 0.9957275390625,
+   "ms_per_token_runs": [
+    1.726285498044433,
+    1.7285942382727626,
+    1.7356294921739845
+   ],
+   "ms_per_token": 1.7285942382727626,
+   "tok_per_s": 578.5047629218151,
+   "ms_per_token_seq0_runs": [
+    1.6949521484264096,
+    1.6940820312356664,
+    1.6949869140603369
+   ],
+   "ms_per_token_sync_each_runs": [
+    1.690292187504383,
+    1.6877113281168477,
+    1.687959179690779
+   ],
+   "ms_per_token_sync_each": 1.687959179690779,
+   "ms_per_token_seq0_nosync": 1.6949521484264096,
+   "wall_s": 17.012319087982178
+  },
+  {
+   "model": "fscil_350m_s0",
+   "mode": "dma",
+   "ratio": 0.2,
+   "delta": 0.0,
+   "slots": 6,
+   "tokens": 2048,
+   "misses_engine": 14691,
+   "misses_lru_simulator": 14691,
+   "lru_exact": true,
+   "expert_loads_per_token": 7.17333984375,
+   "miss_rate": 0.29888916015625,
+   "MB_per_token": 10.087509155273438,
+   "ppl_engine": 25.279441983797,
+   "ppl_reference_eval_frozen_bf16": 25.295807811211592,
+   "ppl_rel_diff_pct": -0.06469778524857972,
+   "routing_top2_agreement_vs_reference": 0.9957275390625,
+   "ms_per_token_runs": [
+    2.9324119140525795,
+    2.9238844238292927,
+    2.9245722167914323
+   ],
+   "ms_per_token": 2.9245722167914323,
+   "tok_per_s": 341.9303494229001,
+   "ms_per_token_seq0_runs": [
+    2.8428281249830434,
+    2.8388691406462385,
+    2.8729384765426857
+   ],
+   "ms_per_token_sync_each_runs": [
+    2.8499605468823574,
+    2.818505468752619,
+    3.055925781239921
+   ],
+   "ms_per_token_sync_each": 2.8499605468823574,
+   "ms_per_token_seq0_nosync": 2.8428281249830434,
+   "wall_s": 28.643075466156006
+  },
+  {
+   "model": "fscil_350m_s0",
+   "mode": "dma",
+   "ratio": 0.25,
+   "delta": 0.0,
+   "slots": 8,
+   "tokens": 2048,
+   "misses_engine": 11154,
+   "misses_lru_simulator": 11154,
+   "lru_exact": true,
+   "expert_loads_per_token": 5.4462890625,
+   "miss_rate": 0.2269287109375,
+   "MB_per_token": 7.658843994140625,
+   "ppl_engine": 25.279441983797,
+   "ppl_reference_eval_frozen_bf16": 25.295807811211592,
+   "ppl_rel_diff_pct": -0.06469778524857972,
+   "routing_top2_agreement_vs_reference": 0.9957275390625,
+   "ms_per_token_runs": [
+    2.6916906249923045,
+    2.6960067871186766,
+    2.6769006835962728
+   ],
+   "ms_per_token": 2.6916906249923045,
+   "tok_per_s": 371.5137210476627,
+   "ms_per_token_seq0_runs": [
+    2.644643164046556,
+    2.632466015626278,
+    2.6002568359331235
+   ],
+   "ms_per_token_sync_each_runs": [
+    2.6114712890716874,
+    2.604611718737715,
+    2.6599529296902347
+   ],
+   "ms_per_token_sync_each": 2.6114712890716874,
+   "ms_per_token_seq0_nosync": 2.632466015626278,
+   "wall_s": 26.277588844299316
+  }
+ ],
+ "pcie": {
+  "dma_h2d_256MiB_GBps": 12.884551431532326,
+  "dma_d2h_256MiB_GBps": 11.385866081236417,
+  "dma_expert_sync_us": 133.15099999696636,
+  "dma_expert_sync_GBps": 11.074344165898832,
+  "dma_expert_async_us": 116.09700003949305,
+  "dma_expert_async_GBps": 12.701103383363865,
+  "zerocopy_2experts_GBps_by_block_x_warps": {
+   "128x1": 12.463923080371156,
+   "128x2": 12.555510854942476,
+   "128x4": 12.594438431804491,
+   "128x8": 12.709450680984675,
+   "256x1": 12.38062253319765,
+   "256x2": 12.46115817466128,
+   "256x4": 12.522244231794014,
+   "256x8": 12.40945756272532,
+   "512x1": 12.10903850225914,
+   "512x2": 12.405203329654269,
+   "512x4": 11.597239424381222,
+   "512x8": 11.333179618034036,
+   "1024x1": 10.826292614324723,
+   "1024x2": 11.580026150379705,
+   "1024x4": 12.321756479200385,
+   "1024x8": 12.395687537470051,
+   "2048x1": 12.163526579115981,
+   "2048x2": 12.074581765072395,
+   "2048x4": 12.297658786377049,
+   "2048x8": 12.244557328070005
+  },
+  "zerocopy_best": {
+   "config": "128x8",
+   "GBps": 12.709450680984675
+  }
+ },
+ "fetch_kernel_config": {
+  "block": 128,
+  "warps": 8
+ },
+ "gpu_state_end": "63 %, 1566 MiB, 4, 8, 2790 MHz, 45, 61.24 W"
+}

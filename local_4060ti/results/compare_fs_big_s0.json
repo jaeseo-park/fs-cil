@@ -1,0 +1,57 @@
+{
+ "ref": "runs/fs_big_s0/eval.json",
+ "local": [
+  "local_4060ti/results/eval_fscil_350m_s0_fp32.json",
+  "local_4060ti/results/eval_fscil_350m_s0_bf16.json"
+ ],
+ "checks": [
+  {
+   "file": "local_4060ti/results/eval_fscil_350m_s0_fp32.json",
+   "prose_ppl_rel_diff_pct": -0.0012344138875630684,
+   "prose_miss@15_abs_diff": 2.682209014892578e-06,
+   "prose_miss@20_abs_diff": 3.159046173095703e-06,
+   "prose_miss@25_abs_diff": -1.2914339701242117e-06,
+   "prose_miss@35_abs_diff": 3.4570693969726562e-06,
+   "code_ppl_rel_diff_pct": -0.0013312934755593808,
+   "code_miss@15_abs_diff": -6.278355916378153e-06,
+   "code_miss@20_abs_diff": -5.4836273193359375e-06,
+   "code_miss@25_abs_diff": 7.947285970977269e-08,
+   "code_miss@35_abs_diff": -4.0332476297921804e-06,
+   "cross_ppl_rel_diff_pct": -0.0021792710781509683,
+   "cross_miss@15_abs_diff": -1.1960665384946889e-05,
+   "cross_miss@20_abs_diff": -8.821487426757812e-06,
+   "cross_miss@25_abs_diff": -8.344650268554688e-07,
+   "cross_miss@35_abs_diff": 7.152557373046875e-06,
+   "dead_experts_ref": 0,
+   "dead_experts_local": 0,
+   "eval_frozen_sha256_same": true,
+   "data_sha256_same": true,
+   "max_abs_ppl_rel_diff_pct": 0.0021792710781509683,
+   "max_abs_miss_diff": 1.1960665384946889e-05
+  },
+  {
+   "file": "local_4060ti/results/eval_fscil_350m_s0_bf16.json",
+   "prose_ppl_rel_diff_pct": 0.0008944462008164678,
+   "prose_miss@15_abs_diff": 3.1371911366762095e-05,
+   "prose_miss@20_abs_diff": 3.280242284137147e-05,
+   "prose_miss@25_abs_diff": 1.4543533325195312e-05,
+   "prose_miss@35_abs_diff": 1.0589758555112905e-05,
+   "code_ppl_rel_diff_pct": -0.006691503430522605,
+   "code_miss@15_abs_diff": -7.716814676922423e-05,
+   "code_miss@20_abs_diff": -6.999572118121522e-05,
+   "code_miss@25_abs_diff": -4.531939824423126e-05,
+   "code_miss@35_abs_diff": -9.47713851928711e-06,
+   "cross_ppl_rel_diff_pct": 4.47966258532162e-05,
+   "cross_miss@15_abs_diff": -9.934107462750141e-07,
+   "cross_miss@20_abs_diff": -6.03993733722108e-06,
+   "cross_miss@25_abs_diff": 1.5974044799804688e-05,
+   "cross_miss@35_abs_diff": 1.1920928955078125e-05,
+   "dead_experts_ref": 0,
+   "dead_experts_local": 0,
+   "eval_frozen_sha256_same": true,
+   "data_sha256_same": true,
+   "max_abs_ppl_rel_diff_pct": 0.006691503430522605,
+   "max_abs_miss_diff": 7.716814676922423e-05
+  }
+ ]
+}

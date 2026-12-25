@@ -1,0 +1,123 @@
+{
+ "gpu_smi": "NVIDIA GeForce RTX 4060 Ti, 610.88, 4, 8, 8188 MiB, 3105 MHz, 9001 MHz",
+ "cpu": "13th Gen Intel(R) Core(TM) i5-13400F",
+ "ram": "32 GB",
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.3",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "triton": "3.8.0"
+}
+PCIe: {
+ "dma_h2d_256MiB_GBps": 13.140307410989626,
+ "dma_d2h_256MiB_GBps": 11.403569131566877,
+ "dma_expert_sync_us": 128.53633331057304,
+ "dma_expert_sync_GBps": 11.4719314144206,
+ "dma_expert_async_us": 113.9853333006613,
+ "dma_expert_async_GBps": 12.93640117812811,
+ "zerocopy_2experts_GBps_by_block_x_warps": {
+  "128x1": 12.5891159166653,
+  "128x2": 12.532248296934835,
+  "128x4": 12.77363774075665,
+  "128x8": 12.759517327965296,
+  "256x1": 12.508753440540739,
+  "256x2": 12.460921242010054,
+  "256x4": 12.630902694515752,
+  "256x8": 12.69757619402418,
+  "512x1": 12.471750458188561,
+  "512x2": 12.301993517246254,
+  "512x4": 12.442048109299174,
+  "512x8": 12.675282703128948,
+  "1024x1": 12.461763719942525,
+  "1024x2": 12.501276993729949,
+  "1024x4": 12.482149432621513,
+  "1024x8": 11.926237465202849,
+  "2048x1": 11.256892134686876,
+  "2048x2": 11.212915049684266,
+  "2048x4": 11.778576563732603,
+  "2048x8": 12.505252715898749
+ },
+ "zerocopy_best": {
+  "config": "128x4",
+  "GBps": 12.77363774075665
+ }
+}
+baseline_350m_s0   resident   r=None d=0.0: 1.036 ms/tok (sync 1.053) loads/tok 0.00 MB/tok 0.00 lru_exact=None ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   zc         r=0.2 d=0.0: 2.765 ms/tok (sync 2.673) loads/tok 14.51 MB/tok 20.40 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   zc         r=0.25 d=0.0: 2.545 ms/tok (sync 2.457) loads/tok 12.54 MB/tok 17.64 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   zc         r=0.2 d=0.5: 2.189 ms/tok (sync 2.099) loads/tok 9.43 MB/tok 13.25 lru_exact=True ppl 24.178 (ref 24.203) agree 0.9918 | policy ref ppl 24.181 misses 19318
+baseline_350m_s0   zc         r=0.25 d=0.5: 1.949 ms/tok (sync 1.862) loads/tok 7.36 MB/tok 10.36 lru_exact=True ppl 24.167 (ref 24.203) agree 0.9893 | policy ref ppl 24.175 misses 15093
+baseline_350m_s0   dma        r=0.2 d=0.0: 3.770 ms/tok (sync 3.633) loads/tok 14.51 MB/tok 20.40 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   dma        r=0.25 d=0.0: 3.547 ms/tok (sync 3.395) loads/tok 12.54 MB/tok 17.64 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   dma        r=0.2 d=0.5: 3.350 ms/tok (sync 3.308) loads/tok 9.43 MB/tok 13.25 lru_exact=True ppl 24.178 (ref 24.203) agree 0.9918 | policy ref ppl 24.181 misses 19318
+baseline_350m_s0   dma        r=0.25 d=0.5: 3.205 ms/tok (sync 3.180) loads/tok 7.36 MB/tok 10.36 lru_exact=True ppl 24.167 (ref 24.203) agree 0.9893 | policy ref ppl 24.175 misses 15093
+baseline_350m_s0   replay_zc  r=0.2 d=0.0: 1.963 ms/tok (sync nan) loads/tok 14.51 MB/tok 20.40 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s0   replay_zc  r=0.25 d=0.0: 1.748 ms/tok (sync nan) loads/tok 12.54 MB/tok 17.63 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s0   replay_dma r=0.2 d=0.0: 2.037 ms/tok (sync nan) loads/tok 14.51 MB/tok 20.40 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s0   replay_dma r=0.25 d=0.0: 1.832 ms/tok (sync nan) loads/tok 12.54 MB/tok 17.63 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s0      resident   r=None d=0.0: 1.041 ms/tok (sync 1.071) loads/tok 0.00 MB/tok 0.00 lru_exact=None ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      zc         r=0.2 d=0.0: 1.938 ms/tok (sync 1.869) loads/tok 7.17 MB/tok 10.09 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      zc         r=0.25 d=0.0: 1.728 ms/tok (sync 1.716) loads/tok 5.45 MB/tok 7.66 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      zc         r=0.2 d=0.5: 1.624 ms/tok (sync 1.609) loads/tok 4.52 MB/tok 6.36 lru_exact=True ppl 25.360 (ref 25.296) agree 0.9956 | policy ref ppl 25.340 misses 9258
+fscil_350m_s0      zc         r=0.25 d=0.5: 1.471 ms/tok (sync 1.510) loads/tok 3.22 MB/tok 4.52 lru_exact=True ppl 25.392 (ref 25.296) agree 0.9941 | policy ref ppl 25.386 misses 6571
+fscil_350m_s0      dma        r=0.2 d=0.0: 3.184 ms/tok (sync 3.116) loads/tok 7.17 MB/tok 10.09 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      dma        r=0.25 d=0.0: 2.979 ms/tok (sync 2.859) loads/tok 5.45 MB/tok 7.66 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      dma        r=0.2 d=0.5: 3.350 ms/tok (sync 3.516) loads/tok 4.52 MB/tok 6.36 lru_exact=True ppl 25.360 (ref 25.296) agree 0.9956 | policy ref ppl 25.340 misses 9258
+fscil_350m_s0      dma        r=0.25 d=0.5: 3.469 ms/tok (sync 3.780) loads/tok 3.22 MB/tok 4.52 lru_exact=True ppl 25.392 (ref 25.296) agree 0.9941 | policy ref ppl 25.386 misses 6571
+fscil_350m_s0      replay_zc  r=0.2 d=0.0: 1.148 ms/tok (sync nan) loads/tok 7.18 MB/tok 10.10 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s0      replay_zc  r=0.25 d=0.0: 0.953 ms/tok (sync nan) loads/tok 5.45 MB/tok 7.67 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s0      replay_dma r=0.2 d=0.0: 1.172 ms/tok (sync nan) loads/tok 7.18 MB/tok 10.10 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s0      replay_dma r=0.25 d=0.0: 0.970 ms/tok (sync nan) loads/tok 5.45 MB/tok 7.67 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s1   resident   r=None d=0.0: 1.033 ms/tok (sync 1.053) loads/tok 0.00 MB/tok 0.00 lru_exact=None ppl 24.582 (ref 24.596) agree 0.9961
+baseline_350m_s1   zc         r=0.2 d=0.0: 2.770 ms/tok (sync 2.735) loads/tok 14.51 MB/tok 20.41 lru_exact=True ppl 24.582 (ref 24.596) agree 0.9961
+baseline_350m_s1   zc         r=0.25 d=0.0: 2.536 ms/tok (sync 2.514) loads/tok 12.46 MB/tok 17.52 lru_exact=True ppl 24.582 (ref 24.596) agree 0.9961
+baseline_350m_s1   zc         r=0.2 d=0.5: 2.156 ms/tok (sync 2.148) loads/tok 9.20 MB/tok 12.93 lru_exact=True ppl 24.694 (ref 24.596) agree 0.9912 | policy ref ppl 24.671 misses 18839
+baseline_350m_s1   zc         r=0.25 d=0.5: 1.914 ms/tok (sync 1.885) loads/tok 7.12 MB/tok 10.01 lru_exact=True ppl 24.732 (ref 24.596) agree 0.9903 | policy ref ppl 24.756 misses 14608
+baseline_350m_s1   dma        r=0.2 d=0.0: 4.262 ms/tok (sync 4.190) loads/tok 14.51 MB/tok 20.41 lru_exact=True ppl 24.582 (ref 24.596) agree 0.9961
+baseline_350m_s1   dma        r=0.25 d=0.0: 4.016 ms/tok (sync 3.954) loads/tok 12.46 MB/tok 17.52 lru_exact=True ppl 24.582 (ref 24.596) agree 0.9961
+baseline_350m_s1   dma        r=0.2 d=0.5: 3.816 ms/tok (sync 3.720) loads/tok 9.20 MB/tok 12.93 lru_exact=True ppl 24.694 (ref 24.596) agree 0.9912 | policy ref ppl 24.671 misses 18839
+baseline_350m_s1   dma        r=0.25 d=0.5: 3.695 ms/tok (sync 3.808) loads/tok 7.12 MB/tok 10.01 lru_exact=True ppl 24.732 (ref 24.596) agree 0.9903 | policy ref ppl 24.756 misses 14608
+baseline_350m_s1   replay_zc  r=0.2 d=0.0: 1.967 ms/tok (sync nan) loads/tok 14.51 MB/tok 20.41 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s1   replay_zc  r=0.25 d=0.0: 1.740 ms/tok (sync nan) loads/tok 12.46 MB/tok 17.52 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s1   replay_dma r=0.2 d=0.0: 2.038 ms/tok (sync nan) loads/tok 14.51 MB/tok 20.41 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s1   replay_dma r=0.25 d=0.0: 1.797 ms/tok (sync nan) loads/tok 12.46 MB/tok 17.52 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s1      resident   r=None d=0.0: 1.030 ms/tok (sync 1.055) loads/tok 0.00 MB/tok 0.00 lru_exact=None ppl 25.062 (ref 25.061) agree 0.9963
+fscil_350m_s1      zc         r=0.2 d=0.0: 1.941 ms/tok (sync 1.920) loads/tok 7.38 MB/tok 10.38 lru_exact=True ppl 25.062 (ref 25.061) agree 0.9963
+fscil_350m_s1      zc         r=0.25 d=0.0: 1.731 ms/tok (sync 1.739) loads/tok 5.56 MB/tok 7.82 lru_exact=True ppl 25.062 (ref 25.061) agree 0.9963
+fscil_350m_s1      zc         r=0.2 d=0.5: 1.631 ms/tok (sync 1.605) loads/tok 4.70 MB/tok 6.60 lru_exact=True ppl 25.325 (ref 25.061) agree 0.9951 | policy ref ppl 25.293 misses 9625
+fscil_350m_s1      zc         r=0.25 d=0.5: 1.480 ms/tok (sync 1.475) loads/tok 3.41 MB/tok 4.80 lru_exact=True ppl 25.413 (ref 25.061) agree 0.9954 | policy ref ppl 25.415 misses 6982
+fscil_350m_s1      dma        r=0.2 d=0.0: 3.522 ms/tok (sync 3.341) loads/tok 7.38 MB/tok 10.38 lru_exact=True ppl 25.062 (ref 25.061) agree 0.9963
+fscil_350m_s1      dma        r=0.25 d=0.0: 3.109 ms/tok (sync 3.124) loads/tok 5.56 MB/tok 7.82 lru_exact=True ppl 25.062 (ref 25.061) agree 0.9963
+fscil_350m_s1      dma        r=0.2 d=0.5: 3.668 ms/tok (sync 3.983) loads/tok 4.70 MB/tok 6.60 lru_exact=True ppl 25.325 (ref 25.061) agree 0.9951 | policy ref ppl 25.293 misses 9625
+fscil_350m_s1      dma        r=0.25 d=0.5: 3.138 ms/tok (sync 3.254) loads/tok 3.41 MB/tok 4.80 lru_exact=True ppl 25.413 (ref 25.061) agree 0.9954 | policy ref ppl 25.415 misses 6982
+fscil_350m_s1      replay_zc  r=0.2 d=0.0: 1.169 ms/tok (sync nan) loads/tok 7.38 MB/tok 10.38 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s1      replay_zc  r=0.25 d=0.0: 0.963 ms/tok (sync nan) loads/tok 5.56 MB/tok 7.82 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s1      replay_dma r=0.2 d=0.0: 1.193 ms/tok (sync nan) loads/tok 7.38 MB/tok 10.38 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s1      replay_dma r=0.25 d=0.0: 0.983 ms/tok (sync nan) loads/tok 5.56 MB/tok 7.82 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s2   resident   r=None d=0.0: 1.032 ms/tok (sync 1.070) loads/tok 0.00 MB/tok 0.00 lru_exact=None ppl 24.356 (ref 24.366) agree 0.9965
+baseline_350m_s2   zc         r=0.2 d=0.0: 2.775 ms/tok (sync 2.700) loads/tok 14.47 MB/tok 20.35 lru_exact=True ppl 24.356 (ref 24.366) agree 0.9965
+baseline_350m_s2   zc         r=0.25 d=0.0: 2.537 ms/tok (sync 2.479) loads/tok 12.40 MB/tok 17.44 lru_exact=True ppl 24.356 (ref 24.366) agree 0.9965
+baseline_350m_s2   zc         r=0.2 d=0.5: 2.194 ms/tok (sync 2.105) loads/tok 9.25 MB/tok 13.01 lru_exact=True ppl 24.290 (ref 24.366) agree 0.9926 | policy ref ppl 24.285 misses 18942
+baseline_350m_s2   zc         r=0.25 d=0.5: 1.921 ms/tok (sync 1.872) loads/tok 7.12 MB/tok 10.01 lru_exact=True ppl 24.364 (ref 24.366) agree 0.9901 | policy ref ppl 24.379 misses 14584
+baseline_350m_s2   dma        r=0.2 d=0.0: 3.783 ms/tok (sync 3.710) loads/tok 14.47 MB/tok 20.35 lru_exact=True ppl 24.356 (ref 24.366) agree 0.9965
+baseline_350m_s2   dma        r=0.25 d=0.0: 3.541 ms/tok (sync 3.474) loads/tok 12.40 MB/tok 17.44 lru_exact=True ppl 24.356 (ref 24.366) agree 0.9965
+baseline_350m_s2   dma        r=0.2 d=0.5: 3.368 ms/tok (sync 3.261) loads/tok 9.25 MB/tok 13.01 lru_exact=True ppl 24.290 (ref 24.366) agree 0.9926 | policy ref ppl 24.285 misses 18942
+baseline_350m_s2   dma        r=0.25 d=0.5: 3.199 ms/tok (sync 3.220) loads/tok 7.12 MB/tok 10.01 lru_exact=True ppl 24.364 (ref 24.366) agree 0.9901 | policy ref ppl 24.379 misses 14584
+baseline_350m_s2   replay_zc  r=0.2 d=0.0: 1.969 ms/tok (sync nan) loads/tok 14.47 MB/tok 20.35 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s2   replay_zc  r=0.25 d=0.0: 1.741 ms/tok (sync nan) loads/tok 12.40 MB/tok 17.44 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s2   replay_dma r=0.2 d=0.0: 2.036 ms/tok (sync nan) loads/tok 14.47 MB/tok 20.35 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s2   replay_dma r=0.25 d=0.0: 1.792 ms/tok (sync nan) loads/tok 12.40 MB/tok 17.44 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s2      resident   r=None d=0.0: 1.055 ms/tok (sync 1.104) loads/tok 0.00 MB/tok 0.00 lru_exact=None ppl 25.207 (ref 25.204) agree 0.9960
+fscil_350m_s2      zc         r=0.2 d=0.0: 1.962 ms/tok (sync 1.870) loads/tok 7.30 MB/tok 10.27 lru_exact=True ppl 25.207 (ref 25.204) agree 0.9960
+fscil_350m_s2      zc         r=0.25 d=0.0: 1.727 ms/tok (sync 1.670) loads/tok 5.43 MB/tok 7.64 lru_exact=True ppl 25.207 (ref 25.204) agree 0.9960
+fscil_350m_s2      zc         r=0.2 d=0.5: 1.639 ms/tok (sync 1.647) loads/tok 4.50 MB/tok 6.33 lru_exact=True ppl 25.279 (ref 25.204) agree 0.9900 | policy ref ppl 25.267 misses 9220
+fscil_350m_s2      zc         r=0.25 d=0.5: 1.459 ms/tok (sync 1.435) loads/tok 3.22 MB/tok 4.53 lru_exact=True ppl 25.296 (ref 25.204) agree 0.9943 | policy ref ppl 25.316 misses 6595
+fscil_350m_s2      dma        r=0.2 d=0.0: 2.951 ms/tok (sync 2.876) loads/tok 7.30 MB/tok 10.27 lru_exact=True ppl 25.207 (ref 25.204) agree 0.9960
+fscil_350m_s2      dma        r=0.25 d=0.0: 2.719 ms/tok (sync 2.605) loads/tok 5.43 MB/tok 7.64 lru_exact=True ppl 25.207 (ref 25.204) agree 0.9960
+fscil_350m_s2      dma        r=0.2 d=0.5: 2.906 ms/tok (sync 2.932) loads/tok 4.50 MB/tok 6.33 lru_exact=True ppl 25.279 (ref 25.204) agree 0.9900 | policy ref ppl 25.267 misses 9220
+fscil_350m_s2      dma        r=0.25 d=0.5: 2.840 ms/tok (sync 2.791) loads/tok 3.22 MB/tok 4.53 lru_exact=True ppl 25.296 (ref 25.204) agree 0.9943 | policy ref ppl 25.316 misses 6595
+fscil_350m_s2      replay_zc  r=0.2 d=0.0: 1.166 ms/tok (sync nan) loads/tok 7.30 MB/tok 10.26 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s2      replay_zc  r=0.25 d=0.0: 0.946 ms/tok (sync nan) loads/tok 5.42 MB/tok 7.62 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s2      replay_dma r=0.2 d=0.0: 1.190 ms/tok (sync nan) loads/tok 7.30 MB/tok 10.26 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s2      replay_dma r=0.25 d=0.0: 0.977 ms/tok (sync nan) loads/tok 5.42 MB/tok 7.62 lru_exact=True ppl nan (ref nan) agree nan
+-> local_4060ti/results/offload_engine.json

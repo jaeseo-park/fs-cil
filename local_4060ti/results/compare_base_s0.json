@@ -1,0 +1,32 @@
+{
+ "ref": "runs/base_s0/eval.json",
+ "local": [
+  "local_4060ti/results/eval_baseline_small_s0_fp32.json"
+ ],
+ "checks": [
+  {
+   "file": "local_4060ti/results/eval_baseline_small_s0_fp32.json",
+   "prose_ppl_rel_diff_pct": -0.002395752058470535,
+   "prose_miss@15_abs_diff": 7.748603820800781e-06,
+   "prose_miss@20_abs_diff": -6.22868537902832e-06,
+   "prose_miss@25_abs_diff": 6.973743438720703e-06,
+   "prose_miss@35_abs_diff": 4.112720489501953e-06,
+   "code_ppl_rel_diff_pct": 0.0016208578407894692,
+   "code_miss@15_abs_diff": 4.26173210144043e-06,
+   "code_miss@20_abs_diff": -1.1920928955078125e-07,
+   "code_miss@25_abs_diff": 8.195638656616211e-06,
+   "code_miss@35_abs_diff": 1.2040138244628906e-05,
+   "cross_ppl_rel_diff_pct": -0.004951160761690332,
+   "cross_miss@15_abs_diff": 1.2516975402832031e-05,
+   "cross_miss@20_abs_diff": 1.0848045349121094e-05,
+   "cross_miss@25_abs_diff": 1.8835067749023438e-05,
+   "cross_miss@35_abs_diff": 1.9788742065429688e-05,
+   "dead_experts_ref": 0,
+   "dead_experts_local": 0,
+   "eval_frozen_sha256_same": true,
+   "data_sha256_same": true,
+   "max_abs_ppl_rel_diff_pct": 0.004951160761690332,
+   "max_abs_miss_diff": 1.9788742065429688e-05
+  }
+ ]
+}

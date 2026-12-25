@@ -1,0 +1,7 @@
+A start 13:50:22
+utilization.gpu [%], memory.used [MiB], pcie.link.gen.current, pcie.link.width.current, clocks.current.sm [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+1 %, 815 MiB, 1, 8, 210 MHz, 405 MHz, 39, 14.24 W
+A end / B start 13:55:29
+0 %, 823 MiB, 4, 8, 2070 MHz, 9001 MHz, 48, 30.60 W
+B end 14:20:50
+1 %, 823 MiB, 4, 8, 2790 MHz, 9001 MHz, 46, 43.65 W

@@ -1,0 +1,69 @@
+{
+ "gpu_smi": "NVIDIA GeForce RTX 4060 Ti, 610.88, 4, 8, 8188 MiB, 3105 MHz, 9001 MHz",
+ "cpu": "13th Gen Intel(R) Core(TM) i5-13400F",
+ "ram": "32 GB",
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.3",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "triton": "3.8.0"
+}
+PCIe: {
+ "dma_h2d_256MiB_GBps": 13.134713633551216,
+ "dma_d2h_256MiB_GBps": 11.657978887413549,
+ "dma_expert_sync_us": 144.5156666644228,
+ "dma_expert_sync_GBps": 10.203461216589401,
+ "dma_expert_async_us": 114.72399996515985,
+ "dma_expert_async_GBps": 12.85310833345947,
+ "zerocopy_2experts_GBps_by_block_x_warps": {
+  "128x1": 12.526552533455611,
+  "128x2": 12.564738364468484,
+  "128x4": 12.675745784431092,
+  "128x8": 12.416537027289797,
+  "256x1": 12.339156082563044,
+  "256x2": 12.398840467068005,
+  "256x4": 12.5131055557861,
+  "256x8": 12.77018073991079,
+  "512x1": 12.316661897790437,
+  "512x2": 12.3900371188437,
+  "512x4": 12.34581958824681,
+  "512x8": 12.66469553945685,
+  "1024x1": 12.489682353279266,
+  "1024x2": 12.414968922497472,
+  "1024x4": 12.416929114433717,
+  "1024x8": 12.36790180114817,
+  "2048x1": 12.152750022490167,
+  "2048x2": 12.46877120383573,
+  "2048x4": 12.428886608546055,
+  "2048x8": 12.340834199630022
+ },
+ "zerocopy_best": {
+  "config": "256x8",
+  "GBps": 12.77018073991079
+ }
+}
+baseline_350m_s0   dma        r=0.2 d=0.0: 3.776 ms/tok (sync 3.668) loads/tok 14.51 MB/tok 20.40 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   dma        r=0.25 d=0.0: 3.548 ms/tok (sync 3.419) loads/tok 12.54 MB/tok 17.64 lru_exact=True ppl 24.165 (ref 24.203) agree 0.9953
+baseline_350m_s0   replay_dma r=0.2 d=0.0: 2.011 ms/tok (sync nan) loads/tok 14.51 MB/tok 20.40 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s0   replay_dma r=0.25 d=0.0: 1.790 ms/tok (sync nan) loads/tok 12.54 MB/tok 17.63 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s0      dma        r=0.2 d=0.0: 3.014 ms/tok (sync 2.881) loads/tok 7.17 MB/tok 10.09 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      dma        r=0.25 d=0.0: 2.785 ms/tok (sync 2.671) loads/tok 5.45 MB/tok 7.66 lru_exact=True ppl 25.279 (ref 25.296) agree 0.9957
+fscil_350m_s0      replay_dma r=0.2 d=0.0: 1.157 ms/tok (sync nan) loads/tok 7.18 MB/tok 10.10 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s0      replay_dma r=0.25 d=0.0: 0.958 ms/tok (sync nan) loads/tok 5.45 MB/tok 7.67 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s1   dma        r=0.2 d=0.0: 3.864 ms/tok (sync 3.727) loads/tok 14.51 MB/tok 20.41 lru_exact=True ppl 24.582 (ref 24.596) agree 0.9961
+baseline_350m_s1   dma        r=0.25 d=0.0: 3.546 ms/tok (sync 3.451) loads/tok 12.46 MB/tok 17.52 lru_exact=True ppl 24.582 (ref 24.596) agree 0.9961
+baseline_350m_s1   replay_dma r=0.2 d=0.0: 2.019 ms/tok (sync nan) loads/tok 14.51 MB/tok 20.41 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s1   replay_dma r=0.25 d=0.0: 1.778 ms/tok (sync nan) loads/tok 12.46 MB/tok 17.52 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s1      dma        r=0.2 d=0.0: 2.904 ms/tok (sync 2.841) loads/tok 7.38 MB/tok 10.38 lru_exact=True ppl 25.062 (ref 25.061) agree 0.9963
+fscil_350m_s1      dma        r=0.25 d=0.0: 2.817 ms/tok (sync 2.757) loads/tok 5.56 MB/tok 7.82 lru_exact=True ppl 25.062 (ref 25.061) agree 0.9963
+fscil_350m_s1      replay_dma r=0.2 d=0.0: 1.195 ms/tok (sync nan) loads/tok 7.38 MB/tok 10.38 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s1      replay_dma r=0.25 d=0.0: 0.981 ms/tok (sync nan) loads/tok 5.56 MB/tok 7.82 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s2   dma        r=0.2 d=0.0: 3.912 ms/tok (sync 3.754) loads/tok 14.47 MB/tok 20.35 lru_exact=True ppl 24.356 (ref 24.366) agree 0.9965
+baseline_350m_s2   dma        r=0.25 d=0.0: 3.657 ms/tok (sync 3.542) loads/tok 12.40 MB/tok 17.44 lru_exact=True ppl 24.356 (ref 24.366) agree 0.9965
+baseline_350m_s2   replay_dma r=0.2 d=0.0: 2.020 ms/tok (sync nan) loads/tok 14.47 MB/tok 20.35 lru_exact=True ppl nan (ref nan) agree nan
+baseline_350m_s2   replay_dma r=0.25 d=0.0: 1.780 ms/tok (sync nan) loads/tok 12.40 MB/tok 17.44 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s2      dma        r=0.2 d=0.0: 3.081 ms/tok (sync 3.005) loads/tok 7.30 MB/tok 10.27 lru_exact=True ppl 25.207 (ref 25.204) agree 0.9960
+fscil_350m_s2      dma        r=0.25 d=0.0: 2.845 ms/tok (sync 2.742) loads/tok 5.43 MB/tok 7.64 lru_exact=True ppl 25.207 (ref 25.204) agree 0.9960
+fscil_350m_s2      replay_dma r=0.2 d=0.0: 1.186 ms/tok (sync nan) loads/tok 7.30 MB/tok 10.26 lru_exact=True ppl nan (ref nan) agree nan
+fscil_350m_s2      replay_dma r=0.25 d=0.0: 0.968 ms/tok (sync nan) loads/tok 5.42 MB/tok 7.62 lru_exact=True ppl nan (ref nan) agree nan
+-> local_4060ti/results/offload_engine_dma_rerun_d0.json

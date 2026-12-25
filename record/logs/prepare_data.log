@@ -1,0 +1,5 @@
+prose train docs 1455000 tokens 1.497B  t=118s
+code train docs 300000 tokens 0.924B  t=177s
+train stream tokens 2.140B (code frac 0.300)  t=204s
+eval shapes (2048, 1025) (2048, 1025) (1024, 1025) t=215s
+DONE

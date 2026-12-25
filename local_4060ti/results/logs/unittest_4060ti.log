@@ -1,0 +1,37 @@
+# env: NVIDIA GeForce RTX 4060 Ti (8 GiB), Python 3.12.3, torch 2.14.1+cu130, Windows 11, run from Git Bash
+# command: python -B -m unittest discover -s tests -v
+test_lru_evaluator_and_training (test_cuda.Cuda.test_lru_evaluator_and_training) ... ok
+test_router_and_detached_path (test_cuda.Cuda.test_router_and_detached_path) ... ok
+test_frozen_evaluators_match (test_record.Record.test_frozen_evaluators_match) ... ok
+test_queued_without_evaluation (test_record.Record.test_queued_without_evaluation) ... ok
+test_reject_modified_metric (test_record.Record.test_reject_modified_metric) ... ok
+test_summary (test_record.Record.test_summary) ... ok
+test_failed_eval_propagates_and_discards_partial_json (test_rerun.Job.test_failed_eval_propagates_and_discards_partial_json) ... ok
+test_mismatched_hash_rejected (test_rerun.Job.test_mismatched_hash_rejected) ... ok
+test_queue_failure_restart_and_success (test_rerun.Job.test_queue_failure_restart_and_success) ... ok
+test_success_without_output_rejected (test_rerun.Job.test_success_without_output_rejected) ... ok
+test_valid_eval_published_once (test_rerun.Job.test_valid_eval_published_once) ... ok
+test_first_full_partial_intervals (test_rerun.Timing.test_first_full_partial_intervals) ... ok
+test_frozen_hash (test_rerun.Timing.test_frozen_hash) ... ok
+test_07_job_recorded_as_succeeded_is_not_rerun (test_rerun_e2e.Queue.test_07_job_recorded_as_succeeded_is_not_rerun) ... ok
+test_08_pending_jobs_run (test_rerun_e2e.Queue.test_08_pending_jobs_run) ... ok
+test_09_success_recorded_only_after_exit_zero (test_rerun_e2e.Queue.test_09_success_recorded_only_after_exit_zero) ... ok
+test_10_failure_recorded_with_its_status (test_rerun_e2e.Queue.test_10_failure_recorded_with_its_status) ... ok
+test_11_every_start_recorded (test_rerun_e2e.Queue.test_11_every_start_recorded) ... ok
+test_12_failed_job_not_reported_as_success (test_rerun_e2e.Queue.test_12_failed_job_not_reported_as_success) ... ok
+test_01_success_exits_zero_and_publishes_eval (test_rerun_e2e.Train.test_01_success_exits_zero_and_publishes_eval) ... ok
+test_02_tail_line_reports_its_real_window (test_rerun_e2e.Train.test_02_tail_line_reports_its_real_window) ... ok
+test_03_first_line_reports_a_one_step_window (test_rerun_e2e.Train.test_03_first_line_reports_a_one_step_window) ... ok
+test_04_failed_eval_exits_nonzero_without_publishing (test_rerun_e2e.Train.test_04_failed_eval_exits_nonzero_without_publishing) ... ok
+test_05_failure_is_logged_with_the_evaluator_status (test_rerun_e2e.Train.test_05_failure_is_logged_with_the_evaluator_status) ... ok
+test_06_router_fp32_trains_compiled_with_an_fp32_router (test_rerun_e2e.Train.test_06_router_fp32_trains_compiled_with_an_fp32_router) ... ok
+test_fp32_function_matches_fp32_linear (test_router_fp32.RouterPrecision.test_fp32_function_matches_fp32_linear) ... ok
+test_fp32_router_compiled_backward (test_router_fp32.RouterPrecision.test_fp32_router_compiled_backward) ... ok
+test_fp32_router_eager (test_router_fp32.RouterPrecision.test_fp32_router_eager) ... ok
+test_legacy_router_is_bf16_under_autocast (test_router_fp32.RouterPrecision.test_legacy_router_is_bf16_under_autocast) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 37.020s
+
+OK
+selftest LRU: vectorized == reference OrderedDict LRU for slots 2,3,5,6,8,11  OK

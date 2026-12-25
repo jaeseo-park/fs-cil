@@ -1,0 +1,75 @@
+Consistent eval records: 48 matching export cards: 9
+Evaluator SHA256: 02f9c2eff81c1aeeb1f6d2b7e7d57a4498974f9ccbb65bce2407b3260129f67d
+Data hashes agree across runs. Data bytes and model weights were not verified.
+
+135M FS-CIL    relative changes (%)
+              prose    code   mixCode  avgM20  avgM25   mixM20  mixM25
+seed 0        -0.633  -1.001  -0.025 -54.350 -61.524 -52.263 -58.874 pass
+seed 1        -0.078  +0.599  +0.926 -51.429 -58.703 -49.731 -56.402 pass
+seed 2        +1.451  +2.392  +4.150 -51.532 -58.741 -49.468 -56.067 fail
+seed 3        -0.772  -0.459  +0.249 -52.615 -60.065 -50.755 -57.721 pass
+seed 4        +0.225  +0.386  +0.943 -52.204 -59.262 -50.569 -57.196 pass
+mean ratio    +0.037  +0.379  +1.241 -52.436 -59.668 -50.564 -57.258 paired 4/5
+cross.switch_rate  0.96902 -> 0.87413
+cross.unique_per_128win  29.08275 -> 20.43537
+cross.unique_per_seq  31.96875 -> 30.18381
+cross.miss@15  0.64770 -> 0.34748
+cross.miss@35  0.40441 -> 0.14387
+load_entropy_norm  0.96047 -> 0.95772
+dead_experts  0.00000 -> 0.00000
+prose.val_loss exploratory one-sided paired t 95% upper PPL bound +0.883%
+code.val_loss exploratory one-sided paired t 95% upper PPL bound +1.614%
+Code leave-one-pair-out, by omitted seed: [0.723, 0.324, -0.119, 0.59, 0.377]
+Median-based step overhead logged: +1.825%
+Median-based step overhead corrected: +1.825%
+
+350M FS-CIL    relative changes (%)
+              prose    code   mixCode  avgM20  avgM25   mixM20  mixM25
+seed 0        +0.129  -0.055  +1.240 -53.303 -59.753 -51.716 -57.824 pass
+seed 1        +0.390  +1.573  +1.926 -53.159 -59.680 -51.223 -57.312 fail
+seed 2        +0.455  +1.222  +1.625 -54.155 -61.114 -52.183 -58.672 fail
+mean ratio    +0.325  +0.912  +1.597 -53.539 -60.182 -51.707 -57.935 paired 1/3
+cross.switch_rate  0.96955 -> 0.86836
+cross.unique_per_128win  29.25597 -> 20.68589
+cross.unique_per_seq  31.97325 -> 30.41414
+cross.miss@15  0.64740 -> 0.33786
+cross.miss@35  0.40959 -> 0.14400
+load_entropy_norm  0.96999 -> 0.96638
+dead_experts  0.00000 -> 0.00000
+prose.val_loss exploratory one-sided paired t 95% upper PPL bound +0.616%
+code.val_loss exploratory one-sided paired t 95% upper PPL bound +2.368%
+Code leave-one-pair-out, by omitted seed: [1.397, 0.582, 0.757]
+Median-based step overhead logged: +2.113%
+Median-based step overhead corrected: +2.113%
+
+135M detached    relative changes (%)
+              prose    code   mixCode  avgM20  avgM25   mixM20  mixM25
+seed 0        +0.165  -0.135  -0.051 -48.012 -54.931 -46.023 -52.383 pass
+seed 1        +0.760  +1.028  +0.796 -46.181 -52.538 -44.301 -50.102 fail
+seed 2        +0.732  +0.096  +2.351 -47.038 -53.955 -45.070 -51.506 pass
+mean ratio    +0.553  +0.329  +1.027 -47.085 -53.816 -45.136 -51.334 paired 2/3
+vs 5 baseline seeds: prose +0.163%, code -0.192%
+
+135M full hinge    relative changes (%)
+              prose    code   mixCode  avgM20  avgM25   mixM20  mixM25
+seed 0        +0.324  -0.518  +0.622 -64.191 -70.782 -62.275 -68.550 pass
+seed 1        +0.778  +0.558  +1.671 -64.057 -70.825 -62.424 -68.797 pass
+seed 2        +2.697  +2.851  +4.054 -63.209 -70.353 -62.290 -68.818 fail
+mean ratio    +1.266  +0.959  +2.109 -63.823 -70.655 -62.329 -68.721 paired 2/3
+vs 5 baseline seeds: prose +0.874%, code +0.435%
+
+first_switch_segment PPL changes (%) on 512 sequences
+{'0-16': 14.128, '16-64': 1.415, '64-128': 0.906, '128-341': 0.524}
+first 16 share of excess NLL: 47.19%, remaining 325 PPL change: +0.731%
+
+second_switch_segment PPL changes (%) on 512 sequences
+{'0-16': 1.21, '16-64': 0.659, '64-128': 0.585, '128-341': 0.402}
+first 16 share of excess NLL: 11.08%, remaining 325 PPL change: +0.476%
+
+MoE-only replay, ratio 0.2
+MiB_per_token 20.4057 -> 10.2386, ratio 1.993x
+ms_per_token_moe 2.0337 -> 1.5691, ratio 1.296x
+
+MoE-only replay, ratio 0.25
+MiB_per_token 17.5840 -> 7.7430, ratio 2.271x
+ms_per_token_moe 1.9002 -> 1.4398, ratio 1.320x

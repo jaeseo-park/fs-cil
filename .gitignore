@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.parquet
+*.json.gz
+.env
+.env.*
+.venv/
+.DS_Store
+/rerun/data/
+/rerun/raw/
+/rerun/runs/
+/rerun/ckpt/
+/rerun/logs/
+/rerun/queue.txt
+/rerun/queue_stop
+/rerun/queue_events.jsonl
+/rerun/.queue.lock
+
+# Release additions: large artefacts are distributed separately (see README.md)
+data/
+/checkpoints_final/*
+!/checkpoints_final/README.md
+/local_4060ti/ckpt_bf16/
+*.tar
+*.tar.gz
+*.zip
+*.ckpt
+*.pth
+# local outputs of the documented commands
+/my_eval.json
+/my_offload.json

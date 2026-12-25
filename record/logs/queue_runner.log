@@ -1,0 +1,100 @@
+[queue] START 0: python train.py --name base_s1 --seed 1 > logs/base_s1.out 2>&1
+[queue] END 0 (481s)
+[queue] START 1: python train.py --name cil_h_b01 --cache_coef 0.01 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 > logs/cil_h_b01.out 2>&1
+[queue] END 1 (590s)
+[queue] START 2: python train.py --name cil_h_b003 --cache_coef 0.003 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 > logs/cil_h_b003.out 2>&1
+[queue] END 2 (475s)
+[queue] START 3: python <temporary-dir>/bench2.py full 64 big 4.0 > logs/bench_big64.out 2>&1
+[queue] END 3 (37s)
+[queue] START 7: python train.py --name cil_h_b01_bb --cache_coef 0.01 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --bias_balance 0.01 --bias_mode prop > logs/cil_h_b01_bb.out 2>&1
+[queue] END 7 (481s)
+[queue] START 14: python train.py --name cil_h_b01_c --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_h_b01_c.out 2>&1
+[queue] END 14 (458s)
+[queue] START 15: python train.py --name cil_hmax_b03_c --cache_coef 0.03 --cache_kind hingemax --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_hmax_b03_c.out 2>&1
+[queue] END 15 (457s)
+[queue] START 18: python train.py --name cil_h_b01_cd --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center --loc_detach > logs/cil_h_b01_cd.out 2>&1
+[queue] END 18 (477s)
+[queue] START 22: python train.py --name cil_free1_b03_c --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_free1_b03_c.out 2>&1
+[queue] END 22 (463s)
+[queue] START 27: python train.py --name cil_h_b01_c_doc --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center --cache_doc_reset > logs/cil_h_b01_c_doc.out 2>&1
+[queue] END 27 (76s)
+[queue] START 28: python train.py --name cil_free1_b1_c --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_free1_b1_c.out 2>&1
+[queue] END 28 (459s)
+[queue] START 33: python train.py --name f1_b03_doc --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --cache_doc_reset > logs/f1_b03_doc.out 2>&1
+[queue] END 33 (461s)
+[queue] START 43: python train.py --name f1_b1_L17 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17.out 2>&1
+[queue] END 43 (459s)
+[queue] START 44: python train.py --name f1_b1_L17_s1 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_s1.out 2>&1
+[queue] END 44 (460s)
+[queue] START 62: python train.py --name f1_b1_L17_lb0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --lb_layer0 0.05 > logs/f1_b1_L17_lb0.out 2>&1
+[queue] END 62 (460s)
+[queue] START 72: python train.py --name f1_b3_L17_lb0 --cache_coef 0.3 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --lb_layer0 0.05 > logs/f1_b3_L17_lb0.out 2>&1
+[queue] END 72 (71s)
+[queue] START 73: python train.py --name f1_b1_L17_lb0_cap1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --lb_layer0 0.05 --cache_cap 1.0 > logs/f1_b1_L17_lb0_cap1.out 2>&1
+[queue] END 73 (10s)
+[queue] START 83: python train.py --name f1_b1_L17_cap1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache_cap 1.0 > logs/f1_b1_L17_cap1.out 2>&1
+[queue] END 83 (460s)
+[queue] START 84: python train.py --name f1_b1_L17_fl --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/f1_b1_L17_fl.out 2>&1
+[queue] END 84 (462s)
+[queue] START 85: python train.py --name f1_b1_L17_cap1_fl --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache_cap 1.0 --floor_coef 0.05 --floor_tau 0.3 > logs/f1_b1_L17_cap1_fl.out 2>&1
+[queue] END 85 (463s)
+[queue] START 93: python train.py --name base_fl --floor_coef 0.05 --floor_tau 0.3 > logs/base_fl.out 2>&1
+[queue] END 93 (456s)
+[queue] START 101: python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+[queue] END 101 (477s)
+[queue] START 102: python train.py --name base_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 > logs/base_big_s0.out 2>&1
+[queue] END 102 (1775s)
+[queue] START 124: python train.py --name fs_all --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers all > logs/fs_all.out 2>&1
+[queue] END 124 (461s)
+[queue] START 125: python train.py --name fs_s1 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_s1.out 2>&1
+[queue] END 125 (463s)
+[queue] START 126: python train.py --name fs_s2 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_s2.out 2>&1
+[queue] END 126 (462s)
+[queue] START 127: python train.py --name fs_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s0.out 2>&1
+[queue] END 127 (1727s)
+[queue] START 146: python train.py --name fs_b05_s2 --seed 2 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  > logs/fs_b05_s2.out 2>&1
+[queue] END 146 (461s)
+[queue] START 147: python train.py --name fs_det_s2 --seed 2 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_s2.out 2>&1
+[queue] END 147 (463s)
+[queue] START 148: python train.py --name fs_ls3_s2 --seed 2 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.3 --loc_ramp 0.3  > logs/fs_ls3_s2.out 2>&1
+[queue] END 148 (461s)
+[queue] START 149: python train.py --name fs_det_s0 --seed 0 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_s0.out 2>&1
+[queue] END 149 (463s)
+[queue] START 150: python train.py --name fs_det_s1 --seed 1 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_s1.out 2>&1
+[queue] END 150 (463s)
+[queue] START 151: python train.py --name fs_det_b2_s2 --seed 2 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_b2_s2.out 2>&1
+[queue] END 151 (463s)
+[queue] START 152: python train.py --name fs_s3 --seed 3 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  > logs/fs_s3.out 2>&1
+[queue] END 152 (462s)
+[queue] START 178: python train.py --name fs_det_b2_s0 --seed 0 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_b2_s0.out 2>&1
+[queue] END 178 (463s)
+[queue] START 179: python train.py --name fs_det_b2_s1 --seed 1 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_b2_s1.out 2>&1
+[queue] END 179 (66s)
+[queue] START 180: python train.py --name base_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 > logs/base_big_s1.out 2>&1
+[queue] END 180 (1776s)
+[queue] START 181: python train.py --name fs_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s1.out 2>&1
+[queue] END 181 (1748s)
+[queue] START 182: python train.py --name base_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 > logs/base_big_s2.out 2>&1
+[queue] END 182 (1697s)
+[queue] START 200: python train.py --name fs_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s2.out 2>&1
+[queue] END 200 (1724s)
+[queue] START 201: python train.py --name fs_b05_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 --cache_coef 0.05 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_b05_big_s2.out 2>&1
+[queue] END 201 (1730s)
+[queue] START 212: python train.py --name fs_b05 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05.out 2>&1
+[queue] END 212 (462s)
+[queue] START 213: python train.py --name fs_b05_s1 --seed 1 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05_s1.out 2>&1
+[queue] END 213 (462s)
+[queue] START 215: python train.py --name base_lb001 --lb 0.001 > logs/base_lb001.out 2>&1
+[queue] END 215 (451s)
+[queue] START 216: python train.py --name fs_nocenter --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_nocenter.out 2>&1
+[queue] END 216 (461s)
+[queue] START 217: python train.py --name hinge_b01_fl --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl.out 2>&1
+[queue] END 217 (462s)
+[queue] START 218: python train.py --name base_s3 --seed 3 > logs/base_s3.out 2>&1
+[queue] END 218 (453s)
+[queue] START 221: python train.py --name hinge_b01_fl_s1 --seed 1 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl_s1.out 2>&1
+[queue] END 221 (462s)
+[queue] START 222: python train.py --name hinge_b01_fl_s2 --seed 2 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl_s2.out 2>&1
+[queue] END 222 (462s)
+[queue] START 223: python train.py --name hinge_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-11 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_big_s0.out 2>&1
+[queue] END 223 (40s)

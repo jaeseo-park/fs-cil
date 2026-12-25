@@ -1,0 +1,224 @@
+python train.py --name base_s1 --seed 1 > logs/base_s1.out 2>&1
+python train.py --name cil_h_b01 --cache_coef 0.01 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 > logs/cil_h_b01.out 2>&1
+python train.py --name cil_h_b003 --cache_coef 0.003 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 > logs/cil_h_b003.out 2>&1
+python <temporary-dir>/bench2.py full 64 big 4.0 > logs/bench_big64.out 2>&1
+#python train.py --name cil_h_b03 --cache_coef 0.03 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 > logs/cil_h_b03.out 2>&1
+#python train.py --name tv_b03 --tv_coef 0.3 --loc_start 0.1 --loc_ramp 0.2 > logs/tv_b03.out 2>&1
+#python train.py --name win_b03 --win_coef 0.3 --win_W 128 --win_m 6 --loc_start 0.1 --loc_ramp 0.2 > logs/win_b03.out 2>&1
+python train.py --name cil_h_b01_bb --cache_coef 0.01 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --bias_balance 0.01 --bias_mode prop > logs/cil_h_b01_bb.out 2>&1
+#python train.py --name base_bb --bias_balance 0.01 --bias_mode prop > logs/base_bb.out 2>&1
+#python train.py --name cil_hmax_b03_bb --cache_coef 0.03 --cache_C 6,8 --cache_kind hingemax --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --bias_balance 0.01 --bias_mode prop > logs/cil_hmax_b03_bb.out 2>&1
+#python train.py --name cil_h_b01_bb_doc --cache_coef 0.01 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --cache_doc_reset --bias_balance 0.01 --bias_mode prop > logs/cil_h_b01_bb_doc.out 2>&1
+#python train.py --name win_b03_bb --win_coef 0.3 --win_W 128 --win_m 6 --loc_start 0.1 --loc_ramp 0.2 --bias_balance 0.01 --bias_mode prop > logs/win_b03_bb.out 2>&1
+#python train.py --name cil_h_b003_bb --cache_coef 0.003 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --bias_balance 0.01 --bias_mode prop > logs/cil_h_b003_bb.out 2>&1
+#python train.py --name cil_h_b01_lb05 --cache_coef 0.01 --cache_C 6,8 --cache_kind hinge --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --lb 0.05 > logs/cil_h_b01_lb05.out 2>&1
+python train.py --name cil_h_b01_c --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_h_b01_c.out 2>&1
+python train.py --name cil_hmax_b03_c --cache_coef 0.03 --cache_kind hingemax --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_hmax_b03_c.out 2>&1
+#moved python train.py --name cil_h_b01_lb05 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --lb 0.05 > logs/cil_h_b01_lb05.out 2>&1
+#moved python train.py --name cil_h_b003_c --cache_coef 0.003 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_h_b003_c.out 2>&1
+python train.py --name cil_h_b01_cd --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center --loc_detach > logs/cil_h_b01_cd.out 2>&1
+#moved python train.py --name cil_h_b003_c --cache_coef 0.003 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_h_b003_c.out 2>&1
+#moved python train.py --name cil_h_b003_cd --cache_coef 0.003 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center --loc_detach > logs/cil_h_b003_cd.out 2>&1
+#moved python train.py --name cil_h_b01_lb05 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --lb 0.05 > logs/cil_h_b01_lb05.out 2>&1
+python train.py --name cil_free1_b03_c --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_free1_b03_c.out 2>&1
+#moved python train.py --name cil_free1_b1_c --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_free1_b1_c.out 2>&1
+#moved python train.py --name cil_h_b003_c --cache_coef 0.003 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_h_b003_c.out 2>&1
+#moved python train.py --name cil_h_b003_cd --cache_coef 0.003 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center --loc_detach > logs/cil_h_b003_cd.out 2>&1
+#moved python train.py --name cil_h_b01_lb05 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --lb 0.05 > logs/cil_h_b01_lb05.out 2>&1
+python train.py --name cil_h_b01_c_doc --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center --cache_doc_reset > logs/cil_h_b01_c_doc.out 2>&1
+python train.py --name cil_free1_b1_c --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_free1_b1_c.out 2>&1
+#moved python train.py --name cil_h_b003_c --cache_coef 0.003 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_h_b003_c.out 2>&1
+#moved python train.py --name cil_h_b01_c_s0 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.0 --loc_ramp 0.1 --center > logs/cil_h_b01_c_s0.out 2>&1
+#moved python train.py --name cil_h_b003_cd --cache_coef 0.003 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center --loc_detach > logs/cil_h_b003_cd.out 2>&1
+#moved python train.py --name cil_h_b01_lb05 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --lb 0.05 > logs/cil_h_b01_lb05.out 2>&1
+python train.py --name f1_b03_doc --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --cache_doc_reset > logs/f1_b03_doc.out 2>&1
+#moved python train.py --name f1_b03_s1 --seed 1 --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 > logs/f1_b03_s1.out 2>&1
+#moved python train.py --name f1_b05_doc --cache_coef 0.05 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --cache_doc_reset > logs/f1_b05_doc.out 2>&1
+#moved python train.py --name f1_b03_st0 --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.0 --loc_ramp 0.1 > logs/f1_b03_st0.out 2>&1
+#moved python train.py --name f1_b03_det --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/f1_b03_det.out 2>&1
+#moved python train.py --name cil_h_b003_c --cache_coef 0.003 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --loc_start 0.1 --loc_ramp 0.2 --center > logs/cil_h_b003_c.out 2>&1
+#moved python train.py --name f1_b03_t2h001 --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --cache2_coef 0.001 --cache2_kind hinge > logs/f1_b03_t2h001.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name f1_b03_m025 --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.25 --center --loc_start 0.1 --loc_ramp 0.2 > logs/f1_b03_m025.out 2>&1
+#moved python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+python train.py --name f1_b1_L17 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17.out 2>&1
+python train.py --name f1_b1_L17_s1 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_s1.out 2>&1
+#moved python train.py --name f1_b3_L17 --cache_coef 0.3 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b3_L17.out 2>&1
+#moved python train.py --name f1_b1_L17_doc --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache_doc_reset > logs/f1_b1_L17_doc.out 2>&1
+#moved python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+#moved python train.py --name f1_b1_L17_st0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.0 --loc_ramp 0.1 --layers 1-7 > logs/f1_b1_L17_st0.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name f1_b03_s1 --seed 1 --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 > logs/f1_b03_s1.out 2>&1
+#moved python train.py --name f1_b1_L17_s2 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_s2.out 2>&1
+#moved python train.py --name f1_b3_L17 --cache_coef 0.3 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b3_L17.out 2>&1
+#dropped python train.py --name f1_b1_L17_doc --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache_doc_reset > logs/f1_b1_L17_doc.out 2>&1
+#moved python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+#moved python train.py --name f1_b1_L17_st0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.0 --loc_ramp 0.1 --layers 1-7 > logs/f1_b1_L17_st0.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#dropped python train.py --name f1_b03_s1 --seed 1 --cache_coef 0.03 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 > logs/f1_b03_s1.out 2>&1
+#moved python train.py --name f1_b1_L17_C46 --cache_coef 0.1 --cache_C 4,6 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_C46.out 2>&1
+#moved python train.py --name f1_b1_L17_t2 --cache_coef 0.1 --cache_C 6,8 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache2_coef 0.003 --cache2_kind hinge > logs/f1_b1_L17_t2.out 2>&1
+#moved python train.py --name tv_b1_c --tv_coef 1.0 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/tv_b1_c.out 2>&1
+#moved python train.py --name win_b03_c --win_coef 0.3 --win_W 128 --win_m 6 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/win_b03_c.out 2>&1
+python train.py --name f1_b1_L17_lb0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --lb_layer0 0.05 > logs/f1_b1_L17_lb0.out 2>&1
+#moved python train.py --name f1_b3_L17_lb0 --cache_coef 0.3 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --lb_layer0 0.05 > logs/f1_b3_L17_lb0.out 2>&1
+#moved python train.py --name f1_b1_L17_s2 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_s2.out 2>&1
+#moved python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+#moved python train.py --name f1_b1_L17_st0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.0 --loc_ramp 0.1 --layers 1-7 > logs/f1_b1_L17_st0.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name f1_b1_L17_C46 --cache_coef 0.1 --cache_C 4,6 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_C46.out 2>&1
+#moved python train.py --name f1_b1_L17_t2 --cache_coef 0.1 --cache_C 6,8 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache2_coef 0.003 --cache2_kind hinge > logs/f1_b1_L17_t2.out 2>&1
+#moved python train.py --name tv_b1_c --tv_coef 1.0 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/tv_b1_c.out 2>&1
+#moved python train.py --name win_b03_c --win_coef 0.3 --win_W 128 --win_m 6 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/win_b03_c.out 2>&1
+python train.py --name f1_b3_L17_lb0 --cache_coef 0.3 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --lb_layer0 0.05 > logs/f1_b3_L17_lb0.out 2>&1
+python train.py --name f1_b1_L17_lb0_cap1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --lb_layer0 0.05 --cache_cap 1.0 > logs/f1_b1_L17_lb0_cap1.out 2>&1
+#moved python train.py --name f1_b3_L17_lb0_cap1 --cache_coef 0.3 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --lb_layer0 0.05 --cache_cap 1.0 > logs/f1_b3_L17_lb0_cap1.out 2>&1
+#moved python train.py --name f1_b1_L17_s2 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_s2.out 2>&1
+#moved python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+#moved python train.py --name f1_b1_L17_st0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.0 --loc_ramp 0.1 --layers 1-7 > logs/f1_b1_L17_st0.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name f1_b1_L17_C46 --cache_coef 0.1 --cache_C 4,6 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_C46.out 2>&1
+#moved python train.py --name f1_b1_L17_t2 --cache_coef 0.1 --cache_C 6,8 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache2_coef 0.003 --cache2_kind hinge > logs/f1_b1_L17_t2.out 2>&1
+#moved python train.py --name tv_b1_c --tv_coef 1.0 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/tv_b1_c.out 2>&1
+#moved python train.py --name win_b03_c --win_coef 0.3 --win_W 128 --win_m 6 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/win_b03_c.out 2>&1
+python train.py --name f1_b1_L17_cap1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache_cap 1.0 > logs/f1_b1_L17_cap1.out 2>&1
+python train.py --name f1_b1_L17_fl --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/f1_b1_L17_fl.out 2>&1
+python train.py --name f1_b1_L17_cap1_fl --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache_cap 1.0 --floor_coef 0.05 --floor_tau 0.3 > logs/f1_b1_L17_cap1_fl.out 2>&1
+#moved python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+#moved python train.py --name f1_b3_L17 --cache_coef 0.3 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b3_L17.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name f1_b1_L17_C46 --cache_coef 0.1 --cache_C 4,6 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_C46.out 2>&1
+#moved python train.py --name f1_b1_L17_t2 --cache_coef 0.1 --cache_C 6,8 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache2_coef 0.003 --cache2_kind hinge > logs/f1_b1_L17_t2.out 2>&1
+#moved python train.py --name tv_b1_c --tv_coef 1.0 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/tv_b1_c.out 2>&1
+#moved python train.py --name win_b03_c --win_coef 0.3 --win_W 128 --win_m 6 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/win_b03_c.out 2>&1
+python train.py --name base_fl --floor_coef 0.05 --floor_tau 0.3 > logs/base_fl.out 2>&1
+#moved python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+#moved python train.py --name f1_b3_L17 --cache_coef 0.3 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b3_L17.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name f1_b1_L17_C46 --cache_coef 0.1 --cache_C 4,6 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 > logs/f1_b1_L17_C46.out 2>&1
+#moved python train.py --name f1_b1_L17_t2 --cache_coef 0.1 --cache_C 6,8 --cache_kind freemax --cache_free 1 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --cache2_coef 0.003 --cache2_kind hinge > logs/f1_b1_L17_t2.out 2>&1
+#moved python train.py --name tv_b1_c --tv_coef 1.0 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/tv_b1_c.out 2>&1
+#moved python train.py --name win_b03_c --win_coef 0.3 --win_W 128 --win_m 6 --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --center > logs/win_b03_c.out 2>&1
+python train.py --name base_s2 --seed 2 > logs/base_s2.out 2>&1
+python train.py --name base_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 > logs/base_big_s0.out 2>&1
+#moved python train.py --name fs_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s0.out 2>&1
+#moved python train.py --name fs_s1 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_s1.out 2>&1
+#moved python train.py --name fs_s2 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_s2.out 2>&1
+#moved python train.py --name base_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 > logs/base_big_s1.out 2>&1
+#moved python train.py --name fs_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s1.out 2>&1
+#moved python train.py --name base_fl_s1 --seed 1 --floor_coef 0.05 --floor_tau 0.3 > logs/base_fl_s1.out 2>&1
+#moved python train.py --name tv_b1_fl --tv_coef 1.0 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/tv_b1_fl.out 2>&1
+#moved python train.py --name win_b03_fl --win_coef 0.3 --win_W 128 --win_m 6 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/win_b03_fl.out 2>&1
+#moved python train.py --name hinge_b01_fl --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name fs_s1 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_s1.out 2>&1
+#moved python train.py --name fs_s2 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_s2.out 2>&1
+#moved python train.py --name fs_all --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers all > logs/fs_all.out 2>&1
+#moved python train.py --name fs_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s0.out 2>&1
+#moved python train.py --name base_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 > logs/base_big_s1.out 2>&1
+#moved python train.py --name fs_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s1.out 2>&1
+#moved python train.py --name base_fl_s1 --seed 1 --floor_coef 0.05 --floor_tau 0.3 > logs/base_fl_s1.out 2>&1
+#moved python train.py --name tv_b1_fl --tv_coef 1.0 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/tv_b1_fl.out 2>&1
+#moved python train.py --name win_b03_fl --win_coef 0.3 --win_W 128 --win_m 6 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/win_b03_fl.out 2>&1
+#moved python train.py --name hinge_b01_fl --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+python train.py --name fs_all --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers all > logs/fs_all.out 2>&1
+python train.py --name fs_s1 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_s1.out 2>&1
+python train.py --name fs_s2 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_s2.out 2>&1
+python train.py --name fs_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s0.out 2>&1
+#moved python train.py --name base_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 > logs/base_big_s1.out 2>&1
+#moved python train.py --name fs_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s1.out 2>&1
+#moved python train.py --name base_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 > logs/base_big_s2.out 2>&1
+#moved python train.py --name fs_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s2.out 2>&1
+#moved python train.py --name base_fl_s1 --seed 1 --floor_coef 0.05 --floor_tau 0.3 > logs/base_fl_s1.out 2>&1
+#moved python train.py --name tv_b1_fl --tv_coef 1.0 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/tv_b1_fl.out 2>&1
+#moved python train.py --name win_b03_fl --win_coef 0.3 --win_W 128 --win_m 6 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/win_b03_fl.out 2>&1
+#moved python train.py --name hinge_b01_fl --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name base_lb001 --lb 0.001 > logs/base_lb001.out 2>&1
+#moved python train.py --name fs_b05 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05.out 2>&1
+#moved python train.py --name fs_b2 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b2.out 2>&1
+#moved python train.py --name fs_nocenter --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_nocenter.out 2>&1
+#moved python train.py --name fs_m1 --cache_coef 0.1 --cache_margin 1.0 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_m1.out 2>&1
+#moved python train.py --name fs_st0 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.0 --loc_ramp 0.1 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_st0.out 2>&1
+#moved python train.py --name fs_C5811 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 5,6,8,11 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_C5811.out 2>&1
+#moved python train.py --name fs_b3 --cache_coef 0.3 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b3.out 2>&1
+#moved python train.py --name fs_t2 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --cache2_coef 0.003 --cache2_kind hinge --cache2_free 0 --cache2_margin 0.5 > logs/fs_t2.out 2>&1
+python train.py --name fs_b05_s2 --seed 2 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  > logs/fs_b05_s2.out 2>&1
+python train.py --name fs_det_s2 --seed 2 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_s2.out 2>&1
+python train.py --name fs_ls3_s2 --seed 2 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.3 --loc_ramp 0.3  > logs/fs_ls3_s2.out 2>&1
+python train.py --name fs_det_s0 --seed 0 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_s0.out 2>&1
+python train.py --name fs_det_s1 --seed 1 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_s1.out 2>&1
+python train.py --name fs_det_b2_s2 --seed 2 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_b2_s2.out 2>&1
+python train.py --name fs_s3 --seed 3 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  > logs/fs_s3.out 2>&1
+#moved python train.py --name base_s3 --seed 3 > logs/base_s3.out 2>&1
+#moved python train.py --name fs_s4 --seed 4 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  > logs/fs_s4.out 2>&1
+#moved python train.py --name base_s4 --seed 4 > logs/base_s4.out 2>&1
+#moved python train.py --name fs_b05 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05.out 2>&1
+#moved python train.py --name fs_b05_s1 --seed 1 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05_s1.out 2>&1
+#moved python train.py --name base_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 > logs/base_big_s1.out 2>&1
+#moved python train.py --name fs_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s1.out 2>&1
+#moved python train.py --name base_lb001 --lb 0.001 > logs/base_lb001.out 2>&1
+#moved python train.py --name hinge_b01_fl --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl.out 2>&1
+#moved python train.py --name fs_nocenter --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_nocenter.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name base_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 > logs/base_big_s2.out 2>&1
+#moved python train.py --name fs_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s2.out 2>&1
+#moved python train.py --name fs_det_s3 --seed 3 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_s3.out 2>&1
+#moved python train.py --name fs_det_s4 --seed 4 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_s4.out 2>&1
+#moved python train.py --name base_fl_s1 --seed 1 --floor_coef 0.05 --floor_tau 0.3 > logs/base_fl_s1.out 2>&1
+#moved python train.py --name tv_b1_fl --tv_coef 1.0 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/tv_b1_fl.out 2>&1
+#moved python train.py --name win_b03_fl --win_coef 0.3 --win_W 128 --win_m 6 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/win_b03_fl.out 2>&1
+#moved python train.py --name fs_b2 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b2.out 2>&1
+#moved python train.py --name fs_m1 --cache_coef 0.1 --cache_margin 1.0 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_m1.out 2>&1
+#moved python train.py --name fs_C5811 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 5,6,8,11 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_C5811.out 2>&1
+#moved python train.py --name fs_st0 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.0 --loc_ramp 0.1 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_st0.out 2>&1
+#moved python train.py --name fs_b3 --cache_coef 0.3 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b3.out 2>&1
+#moved python train.py --name fs_t2 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --cache2_coef 0.003 --cache2_kind hinge --cache2_free 0 --cache2_margin 0.5 > logs/fs_t2.out 2>&1
+#moved python train.py --name fs_b05 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05.out 2>&1
+python train.py --name fs_det_b2_s0 --seed 0 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_b2_s0.out 2>&1
+python train.py --name fs_det_b2_s1 --seed 1 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_b2_s1.out 2>&1
+python train.py --name base_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 > logs/base_big_s1.out 2>&1
+python train.py --name fs_big_s1 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 1 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s1.out 2>&1
+python train.py --name base_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 > logs/base_big_s2.out 2>&1
+#moved python train.py --name fs_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s2.out 2>&1
+#moved python train.py --name fs_doc --seed 0 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  --cache_doc_reset > logs/fs_doc.out 2>&1
+#moved python train.py --name fs_doc_s1 --seed 1 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  --cache_doc_reset > logs/fs_doc_s1.out 2>&1
+#moved python train.py --name base_s3 --seed 3 > logs/base_s3.out 2>&1
+#moved python train.py --name fs_s4 --seed 4 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  > logs/fs_s4.out 2>&1
+#moved python train.py --name base_s4 --seed 4 > logs/base_s4.out 2>&1
+#moved python train.py --name base_lb001 --lb 0.001 > logs/base_lb001.out 2>&1
+#moved python train.py --name fs_nocenter --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_nocenter.out 2>&1
+#moved python train.py --name hinge_b01_fl --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#dropped python train.py --name fs_det_b2_s3 --seed 3 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_b2_s3.out 2>&1
+#dropped python train.py --name fs_det_b2_s4 --seed 4 --cache_coef 0.2 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2 --loc_detach > logs/fs_det_b2_s4.out 2>&1
+#moved python train.py --name fs_b05 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05.out 2>&1
+#moved python train.py --name fs_b05_s1 --seed 1 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05_s1.out 2>&1
+#moved python train.py --name base_fl_s1 --seed 1 --floor_coef 0.05 --floor_tau 0.3 > logs/base_fl_s1.out 2>&1
+#dropped python train.py --name tv_b1_fl --tv_coef 1.0 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/tv_b1_fl.out 2>&1
+#dropped python train.py --name win_b03_fl --win_coef 0.3 --win_W 128 --win_m 6 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/win_b03_fl.out 2>&1
+python train.py --name fs_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 --cache_coef 0.1 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_big_s2.out 2>&1
+python train.py --name fs_b05_big_s2 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 2 --cache_coef 0.05 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_b05_big_s2.out 2>&1
+#moved python train.py --name fs_b05 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05.out 2>&1
+#moved python train.py --name fs_b05_s1 --seed 1 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05_s1.out 2>&1
+#moved python train.py --name base_lb001 --lb 0.001 > logs/base_lb001.out 2>&1
+#moved python train.py --name fs_nocenter --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_nocenter.out 2>&1
+#moved python train.py --name hinge_b01_fl --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl.out 2>&1
+#moved python train.py --name base_s3 --seed 3 > logs/base_s3.out 2>&1
+#moved python train.py --name fs_s4 --seed 4 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  > logs/fs_s4.out 2>&1
+#moved python train.py --name base_s4 --seed 4 > logs/base_s4.out 2>&1
+#moved python train.py --name base_lr3e3 --lr 3e-3 > logs/base_lr3e3.out 2>&1
+#moved python train.py --name fs_doc --seed 0 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  --cache_doc_reset > logs/fs_doc.out 2>&1
+python train.py --name fs_b05 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05.out 2>&1
+python train.py --name fs_b05_s1 --seed 1 --cache_coef 0.05 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_b05_s1.out 2>&1
+#dropped python train.py --name fs_b05_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 --cache_coef 0.05 --cache_kind freemax --cache_free 1 --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-11 > logs/fs_b05_big_s0.out 2>&1
+python train.py --name base_lb001 --lb 0.001 > logs/base_lb001.out 2>&1
+python train.py --name fs_nocenter --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --loc_start 0.1 --loc_ramp 0.2 --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 > logs/fs_nocenter.out 2>&1
+python train.py --name hinge_b01_fl --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl.out 2>&1
+python train.py --name base_s3 --seed 3 > logs/base_s3.out 2>&1
+#moved python train.py --name fs_s4 --seed 4 --cache_coef 0.1 --cache_margin 0.5 --cache_kind freemax --cache_free 1 --cache_C 6,8 --center --floor_coef 0.05 --floor_tau 0.3 --layers 1-7 --loc_start 0.1 --loc_ramp 0.2  > logs/fs_s4.out 2>&1
+#moved python train.py --name base_s4 --seed 4 > logs/base_s4.out 2>&1
+python train.py --name hinge_b01_fl_s1 --seed 1 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl_s1.out 2>&1
+python train.py --name hinge_b01_fl_s2 --seed 2 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-7 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_b01_fl_s2.out 2>&1
+python train.py --name hinge_big_s0 --size big --bs 64 --tokens 240e6 --lr 1.5e-3 --warmup 300 --stat_every 500 --seed 0 --cache_coef 0.01 --cache_kind hinge --cache_C 6,8 --cache_margin 0.5 --center --loc_start 0.1 --loc_ramp 0.2 --layers 1-11 --floor_coef 0.05 --floor_tau 0.3 > logs/hinge_big_s0.out 2>&1

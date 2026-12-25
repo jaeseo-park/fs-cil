@@ -1,0 +1,57 @@
+{
+ "gpu_smi": "NVIDIA GeForce RTX 4060 Ti, 610.88, 4, 8, 8188 MiB, 3105 MHz, 9001 MHz",
+ "cpu": "13th Gen Intel(R) Core(TM) i5-13400F",
+ "ram": "32 GB",
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.3",
+ "torch": "2.14.1+cu130",
+ "cuda": "13.0",
+ "triton": "3.8.0"
+}
+PCIe: {
+ "dma_h2d_256MiB_GBps": 13.01088892974253,
+ "dma_d2h_256MiB_GBps": 11.869114582034296,
+ "dma_expert_sync_us": 127.03466665698215,
+ "dma_expert_sync_GBps": 11.607540199885701,
+ "dma_expert_async_us": 114.43233335739933,
+ "dma_expert_async_GBps": 12.885868501821063,
+ "zerocopy_2experts_GBps_by_block_x_warps": {
+  "128x1": 12.5206227364963,
+  "128x2": 12.545016015254328,
+  "128x4": 12.77457836731485,
+  "128x8": 12.654831938506067,
+  "256x1": 12.494841692277802,
+  "256x2": 12.215647734822792,
+  "256x4": 12.636395970357128,
+  "256x8": 12.619741451817411,
+  "512x1": 12.477950804038798,
+  "512x2": 12.429462824476182,
+  "512x4": 12.201016917877462,
+  "512x8": 12.574837278797016,
+  "1024x1": 12.34819746177177,
+  "1024x2": 12.285747611907134,
+  "1024x4": 12.29668453370039,
+  "1024x8": 12.431348992903406,
+  "2048x1": 12.084081129057392,
+  "2048x2": 12.34346846213534,
+  "2048x4": 12.23155646497208,
+  "2048x8": 12.467980493021681
+ },
+ "zerocopy_best": {
+  "config": "128x4",
+  "GBps": 12.77457836731485
+ }
+}
+baseline_350m_s0   dma        r=0.2 d=0.5: 3.156 ms/tok (sync 3.095) loads/tok 9.43 MB/tok 13.25 lru_exact=True ppl 24.178 (ref 24.203) agree 0.9918 | policy ref ppl 24.181 misses 19318
+baseline_350m_s0   dma        r=0.25 d=0.5: 2.884 ms/tok (sync 2.783) loads/tok 7.36 MB/tok 10.36 lru_exact=True ppl 24.167 (ref 24.203) agree 0.9893 | policy ref ppl 24.175 misses 15093
+fscil_350m_s0      dma        r=0.2 d=0.5: 2.544 ms/tok (sync 2.513) loads/tok 4.52 MB/tok 6.36 lru_exact=True ppl 25.360 (ref 25.296) agree 0.9956 | policy ref ppl 25.340 misses 9258
+fscil_350m_s0      dma        r=0.25 d=0.5: 2.423 ms/tok (sync 2.404) loads/tok 3.22 MB/tok 4.52 lru_exact=True ppl 25.392 (ref 25.296) agree 0.9941 | policy ref ppl 25.386 misses 6571
+baseline_350m_s1   dma        r=0.2 d=0.5: 3.154 ms/tok (sync 3.087) loads/tok 9.20 MB/tok 12.93 lru_exact=True ppl 24.694 (ref 24.596) agree 0.9912 | policy ref ppl 24.671 misses 18839
+baseline_350m_s1   dma        r=0.25 d=0.5: 2.878 ms/tok (sync 2.837) loads/tok 7.12 MB/tok 10.01 lru_exact=True ppl 24.732 (ref 24.596) agree 0.9903 | policy ref ppl 24.756 misses 14608
+fscil_350m_s1      dma        r=0.2 d=0.5: 2.625 ms/tok (sync 2.572) loads/tok 4.70 MB/tok 6.60 lru_exact=True ppl 25.325 (ref 25.061) agree 0.9951 | policy ref ppl 25.293 misses 9625
+fscil_350m_s1      dma        r=0.25 d=0.5: 2.508 ms/tok (sync 2.548) loads/tok 3.41 MB/tok 4.80 lru_exact=True ppl 25.413 (ref 25.061) agree 0.9954 | policy ref ppl 25.415 misses 6982
+baseline_350m_s2   dma        r=0.2 d=0.5: 3.197 ms/tok (sync 3.150) loads/tok 9.25 MB/tok 13.01 lru_exact=True ppl 24.290 (ref 24.366) agree 0.9926 | policy ref ppl 24.285 misses 18942
+baseline_350m_s2   dma        r=0.25 d=0.5: 2.922 ms/tok (sync 2.827) loads/tok 7.12 MB/tok 10.01 lru_exact=True ppl 24.364 (ref 24.366) agree 0.9901 | policy ref ppl 24.379 misses 14584
+fscil_350m_s2      dma        r=0.2 d=0.5: 2.571 ms/tok (sync 2.553) loads/tok 4.50 MB/tok 6.33 lru_exact=True ppl 25.279 (ref 25.204) agree 0.9900 | policy ref ppl 25.267 misses 9220
+fscil_350m_s2      dma        r=0.25 d=0.5: 2.426 ms/tok (sync 2.399) loads/tok 3.22 MB/tok 4.53 lru_exact=True ppl 25.296 (ref 25.204) agree 0.9943 | policy ref ppl 25.316 misses 6595
+-> local_4060ti/results/offload_engine_dma_policy_rerun.json

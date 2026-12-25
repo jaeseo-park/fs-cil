@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="414" viewBox="0 0 900 414">
+<title>Matched-seed changes in standalone prose and code perplexity</title>
+<desc>Both standalone PPL changes must be no more than one percent. Four of five 135M pairs and one of three 350M pairs pass.</desc>
+<rect width="900" height="414" fill="#ffffff" rx="12"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#162d42">
+<text x="24" y="32" font-size="19" fill="#162d42" font-weight="700" text-anchor="start">PPL change by matched seed</text>
+<text x="876" y="32" font-size="14" fill="#506278" font-weight="400" text-anchor="end">Lower is better    /    dashed line = +1% limit</text>
+<text x="24" y="71" font-size="13" fill="#506278" font-weight="700" text-anchor="start">MODEL</text>
+<text x="106" y="71" font-size="13" fill="#506278" font-weight="700" text-anchor="start">SEED</text>
+<text x="24" y="111" font-size="15" fill="#162d42" font-weight="700" text-anchor="start">135M</text>
+<text x="120" y="111" font-size="14" fill="#506278" font-weight="400" text-anchor="middle">0</text>
+<path d="M155 106 H426 M524 106 H795" stroke="#e7edf2" stroke-width="1.4"/>
+<text x="120" y="144" font-size="14" fill="#506278" font-weight="400" text-anchor="middle">1</text>
+<path d="M155 139 H426 M524 139 H795" stroke="#e7edf2" stroke-width="1.4"/>
+<text x="120" y="177" font-size="14" fill="#506278" font-weight="400" text-anchor="middle">2</text>
+<path d="M155 172 H426 M524 172 H795" stroke="#e7edf2" stroke-width="1.4"/>
+<text x="120" y="210" font-size="14" fill="#506278" font-weight="400" text-anchor="middle">3</text>
+<path d="M155 205 H426 M524 205 H795" stroke="#e7edf2" stroke-width="1.4"/>
+<text x="120" y="243" font-size="14" fill="#506278" font-weight="400" text-anchor="middle">4</text>
+<path d="M155 238 H426 M524 238 H795" stroke="#e7edf2" stroke-width="1.4"/>
+<text x="24" y="292" font-size="15" fill="#162d42" font-weight="700" text-anchor="start">350M</text>
+<text x="120" y="292" font-size="14" fill="#506278" font-weight="400" text-anchor="middle">0</text>
+<path d="M155 287 H426 M524 287 H795" stroke="#e7edf2" stroke-width="1.4"/>
+<text x="120" y="325" font-size="14" fill="#506278" font-weight="400" text-anchor="middle">1</text>
+<path d="M155 320 H426 M524 320 H795" stroke="#e7edf2" stroke-width="1.4"/>
+<text x="120" y="358" font-size="14" fill="#506278" font-weight="400" text-anchor="middle">2</text>
+<path d="M155 353 H426 M524 353 H795" stroke="#e7edf2" stroke-width="1.4"/>
+<path d="M24 262 H876" stroke="#d3dde6"/>
+<text x="312" y="71" font-size="14" fill="#162d42" font-weight="700" text-anchor="middle">PROSE   (%)</text>
+<path d="M182 83 V371" stroke="#d3dde6" stroke-dasharray="none"/>
+<text x="182" y="393" font-size="13" fill="#506278" font-weight="400" text-anchor="middle">-1</text>
+<path d="M252 83 V371" stroke="#d3dde6" stroke-dasharray="none"/>
+<text x="252" y="393" font-size="13" fill="#506278" font-weight="400" text-anchor="middle">0</text>
+<path d="M322 83 V371" stroke="#b44711" stroke-dasharray="5 5"/>
+<text x="322" y="393" font-size="13" fill="#b44711" font-weight="400" text-anchor="middle">+1</text>
+<path d="M392 83 V371" stroke="#d3dde6" stroke-dasharray="none"/>
+<text x="392" y="393" font-size="13" fill="#506278" font-weight="400" text-anchor="middle">+2</text>
+<path d="M252 106 H207.67" stroke="#00786b" stroke-width="3"/>
+<circle cx="207.67" cy="106" r="5" fill="#00786b"/>
+<text x="487" y="111" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">-0.63</text>
+<path d="M252 139 H246.57" stroke="#00786b" stroke-width="3"/>
+<circle cx="246.57" cy="139" r="5" fill="#00786b"/>
+<text x="487" y="144" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">-0.08</text>
+<path d="M252 172 H353.58" stroke="#b44711" stroke-width="3"/>
+<circle cx="353.58" cy="172" r="5" fill="#b44711"/>
+<text x="487" y="177" font-size="14" fill="#b44711" font-weight="700" text-anchor="end">+1.45</text>
+<path d="M252 205 H197.94" stroke="#00786b" stroke-width="3"/>
+<circle cx="197.94" cy="205" r="5" fill="#00786b"/>
+<text x="487" y="210" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">-0.77</text>
+<path d="M252 238 H267.72" stroke="#00786b" stroke-width="3"/>
+<circle cx="267.72" cy="238" r="5" fill="#00786b"/>
+<text x="487" y="243" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">+0.22</text>
+<path d="M252 287 H261.05" stroke="#00786b" stroke-width="3"/>
+<circle cx="261.05" cy="287" r="5" fill="#00786b"/>
+<text x="487" y="292" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">+0.13</text>
+<path d="M252 320 H279.33" stroke="#00786b" stroke-width="3"/>
+<circle cx="279.33" cy="320" r="5" fill="#00786b"/>
+<text x="487" y="325" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">+0.39</text>
+<path d="M252 353 H283.84" stroke="#00786b" stroke-width="3"/>
+<circle cx="283.84" cy="353" r="5" fill="#00786b"/>
+<text x="487" y="358" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">+0.45</text>
+<text x="681" y="71" font-size="14" fill="#162d42" font-weight="700" text-anchor="middle">CODE   (%)</text>
+<path d="M551 83 V371" stroke="#d3dde6" stroke-dasharray="none"/>
+<text x="551" y="393" font-size="13" fill="#506278" font-weight="400" text-anchor="middle">-1</text>
+<path d="M621 83 V371" stroke="#d3dde6" stroke-dasharray="none"/>
+<text x="621" y="393" font-size="13" fill="#506278" font-weight="400" text-anchor="middle">0</text>
+<path d="M691 83 V371" stroke="#b44711" stroke-dasharray="5 5"/>
+<text x="691" y="393" font-size="13" fill="#b44711" font-weight="400" text-anchor="middle">+1</text>
+<path d="M761 83 V371" stroke="#d3dde6" stroke-dasharray="none"/>
+<text x="761" y="393" font-size="13" fill="#506278" font-weight="400" text-anchor="middle">+2</text>
+<path d="M621 106 H550.96" stroke="#00786b" stroke-width="3"/>
+<circle cx="550.96" cy="106" r="5" fill="#00786b"/>
+<text x="856" y="111" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">-1.00</text>
+<path d="M621 139 H662.9" stroke="#00786b" stroke-width="3"/>
+<circle cx="662.9" cy="139" r="5" fill="#00786b"/>
+<text x="856" y="144" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">+0.60</text>
+<path d="M621 172 H788.44" stroke="#b44711" stroke-width="3"/>
+<circle cx="788.44" cy="172" r="5" fill="#b44711"/>
+<text x="856" y="177" font-size="14" fill="#b44711" font-weight="700" text-anchor="end">+2.39</text>
+<path d="M621 205 H588.87" stroke="#00786b" stroke-width="3"/>
+<circle cx="588.87" cy="205" r="5" fill="#00786b"/>
+<text x="856" y="210" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">-0.46</text>
+<path d="M621 238 H648.04" stroke="#00786b" stroke-width="3"/>
+<circle cx="648.04" cy="238" r="5" fill="#00786b"/>
+<text x="856" y="243" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">+0.39</text>
+<path d="M621 287 H617.15" stroke="#00786b" stroke-width="3"/>
+<circle cx="617.15" cy="287" r="5" fill="#00786b"/>
+<text x="856" y="292" font-size="14" fill="#00786b" font-weight="700" text-anchor="end">-0.06</text>
+<path d="M621 320 H731.09" stroke="#b44711" stroke-width="3"/>
+<circle cx="731.09" cy="320" r="5" fill="#b44711"/>
+<text x="856" y="325" font-size="14" fill="#b44711" font-weight="700" text-anchor="end">+1.57</text>
+<path d="M621 353 H706.52" stroke="#b44711" stroke-width="3"/>
+<circle cx="706.52" cy="353" r="5" fill="#b44711"/>
+<text x="856" y="358" font-size="14" fill="#b44711" font-weight="700" text-anchor="end">+1.22</text>
+</g></svg>

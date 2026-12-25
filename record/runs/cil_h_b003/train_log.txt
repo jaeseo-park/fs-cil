@@ -1,0 +1,52 @@
+== cil_h_b003 | {"name": "cil_h_b003", "size": "small", "seed": 0, "data_seed": 0, "tokens": 120000000.0, "bs": 64, "accum": 1, "lr": 0.002, "min_lr_frac": 0.1, "warmup": 200, "wd": 0.1, "cf": 4.0, "lb": 0.01, "lb_scope": "batch", "zloss": 0.001, "cache_coef": 0.003, "cache_C": "6,8", "cache_kind": "hinge", "cache_margin": 0.5, "cache_doc_reset": false, "tv_coef": 0.0, "prev_coef": 0.0, "win_coef": 0.0, "win_W": 128, "win_m": 6, "win_kind": "topm", "loc_start": 0.1, "loc_ramp": 0.2, "loc_end": 1.0, "layers": "all", "bias_balance": 0.0, "bias_mode": "sign", "no_compile": false, "no_eval": false, "log_every": 50, "stat_every": 250}
+params total 134.9M active 40.6M | steps 1831 tok/step 65536
+step 0/1831 lr 1.00e-05 wloc 0.00 loss 10.9248 drop 0.0178 lb 0.0114 z 0.0126 gn 8.32 tok/s 4K el 18s
+  [route] step 0 miss6 0.195 miss8 0.147 switch 0.733
+step 50/1831 lr 5.10e-04 wloc 0.00 loss 7.1742 drop 0.1073 lb 0.0125 z 0.0113 gn 0.58 tok/s 282K el 29s
+step 100/1831 lr 1.01e-03 wloc 0.00 loss 6.1376 drop 0.0172 lb 0.0113 z 0.0099 gn 0.47 tok/s 281K el 41s
+step 150/1831 lr 1.51e-03 wloc 0.00 loss 5.8107 drop 0.0056 lb 0.0116 z 0.0076 gn 0.55 tok/s 257K el 54s
+step 200/1831 lr 2.00e-03 wloc 0.05 loss 5.5348 drop 0.0037 lb 0.0120 z 0.0063 cache 0.0005 gn 0.38 tok/s 262K el 66s
+step 250/1831 lr 2.00e-03 wloc 0.18 loss 5.2384 drop 0.0003 lb 0.0121 z 0.0048 cache 0.0016 gn 0.50 tok/s 277K el 78s
+  [route] step 250 miss6 0.508 miss8 0.410 switch 0.952
+step 300/1831 lr 1.98e-03 wloc 0.32 loss 5.0865 drop 0.0004 lb 0.0128 z 0.0040 cache 0.0038 gn 0.49 tok/s 277K el 90s
+step 350/1831 lr 1.96e-03 wloc 0.46 loss 5.0565 drop 0.0044 lb 0.0136 z 0.0034 cache 0.0047 gn 0.38 tok/s 277K el 102s
+step 400/1831 lr 1.93e-03 wloc 0.59 loss 4.8158 drop 0.0056 lb 0.0138 z 0.0024 cache 0.0052 gn 0.34 tok/s 277K el 114s
+step 450/1831 lr 1.90e-03 wloc 0.73 loss 4.5797 drop 0.0068 lb 0.0137 z 0.0025 cache 0.0033 gn 0.35 tok/s 277K el 126s
+step 500/1831 lr 1.85e-03 wloc 0.87 loss 4.3195 drop 0.0104 lb 0.0136 z 0.0020 cache 0.0056 gn 0.32 tok/s 277K el 137s
+  [route] step 500 miss6 0.322 miss8 0.223 switch 0.918
+step 550/1831 lr 1.80e-03 wloc 1.00 loss 4.2882 drop 0.0028 lb 0.0134 z 0.0017 cache 0.0033 gn 0.32 tok/s 276K el 149s
+step 600/1831 lr 1.75e-03 wloc 1.00 loss 4.3521 drop 0.0291 lb 0.0139 z 0.0015 cache 0.0054 gn 0.31 tok/s 276K el 161s
+step 650/1831 lr 1.68e-03 wloc 1.00 loss 3.9994 drop 0.0182 lb 0.0135 z 0.0013 cache 0.0027 gn 0.26 tok/s 276K el 173s
+step 700/1831 lr 1.61e-03 wloc 1.00 loss 3.8265 drop 0.0152 lb 0.0132 z 0.0013 cache 0.0025 gn 0.28 tok/s 276K el 185s
+step 750/1831 lr 1.54e-03 wloc 1.00 loss 3.9613 drop 0.0217 lb 0.0129 z 0.0012 cache 0.0027 gn 0.27 tok/s 276K el 197s
+  [route] step 750 miss6 0.258 miss8 0.165 switch 0.899
+step 800/1831 lr 1.46e-03 wloc 1.00 loss 3.9745 drop 0.0436 lb 0.0131 z 0.0012 cache 0.0046 gn 0.26 tok/s 276K el 209s
+step 850/1831 lr 1.38e-03 wloc 1.00 loss 3.9715 drop 0.0532 lb 0.0130 z 0.0011 cache 0.0025 gn 0.26 tok/s 276K el 220s
+step 900/1831 lr 1.30e-03 wloc 1.00 loss 3.8472 drop 0.0273 lb 0.0129 z 0.0010 cache 0.0040 gn 0.31 tok/s 276K el 232s
+step 950/1831 lr 1.21e-03 wloc 1.00 loss 3.8239 drop 0.0376 lb 0.0129 z 0.0010 cache 0.0022 gn 0.23 tok/s 276K el 244s
+step 1000/1831 lr 1.13e-03 wloc 1.00 loss 3.7018 drop 0.0271 lb 0.0124 z 0.0008 cache 0.0042 gn 0.24 tok/s 276K el 256s
+  [route] step 1000 miss6 0.240 miss8 0.149 switch 0.881
+step 1050/1831 lr 1.04e-03 wloc 1.00 loss 3.7233 drop 0.0339 lb 0.0125 z 0.0009 cache 0.0023 gn 0.25 tok/s 276K el 268s
+step 1100/1831 lr 9.54e-04 wloc 1.00 loss 3.6320 drop 0.0375 lb 0.0125 z 0.0007 cache 0.0038 gn 0.24 tok/s 276K el 280s
+step 1150/1831 lr 8.69e-04 wloc 1.00 loss 3.7025 drop 0.0380 lb 0.0123 z 0.0009 cache 0.0038 gn 0.24 tok/s 276K el 291s
+step 1200/1831 lr 7.87e-04 wloc 1.00 loss 3.7668 drop 0.0536 lb 0.0127 z 0.0007 cache 0.0020 gn 0.22 tok/s 277K el 303s
+step 1250/1831 lr 7.07e-04 wloc 1.00 loss 3.8918 drop 0.0585 lb 0.0123 z 0.0007 cache 0.0022 gn 0.23 tok/s 276K el 315s
+  [route] step 1250 miss6 0.201 miss8 0.122 switch 0.869
+step 1300/1831 lr 6.31e-04 wloc 1.00 loss 3.4758 drop 0.0307 lb 0.0119 z 0.0007 cache 0.0038 gn 0.22 tok/s 276K el 327s
+step 1350/1831 lr 5.59e-04 wloc 1.00 loss 3.7116 drop 0.0489 lb 0.0121 z 0.0007 cache 0.0022 gn 0.22 tok/s 276K el 339s
+step 1400/1831 lr 4.93e-04 wloc 1.00 loss 3.6525 drop 0.0607 lb 0.0122 z 0.0006 cache 0.0038 gn 0.22 tok/s 277K el 351s
+step 1450/1831 lr 4.32e-04 wloc 1.00 loss 3.4783 drop 0.0371 lb 0.0118 z 0.0006 cache 0.0021 gn 0.22 tok/s 277K el 363s
+step 1500/1831 lr 3.77e-04 wloc 1.00 loss 3.5795 drop 0.0402 lb 0.0120 z 0.0006 cache 0.0019 gn 0.22 tok/s 277K el 374s
+  [route] step 1500 miss6 0.200 miss8 0.122 switch 0.863
+step 1550/1831 lr 3.29e-04 wloc 1.00 loss 3.7072 drop 0.0509 lb 0.0122 z 0.0006 cache 0.0036 gn 0.35 tok/s 276K el 386s
+step 1600/1831 lr 2.88e-04 wloc 1.00 loss 3.4742 drop 0.0324 lb 0.0117 z 0.0006 cache 0.0020 gn 0.25 tok/s 277K el 398s
+step 1650/1831 lr 2.54e-04 wloc 1.00 loss 3.2372 drop 0.0211 lb 0.0115 z 0.0006 cache 0.0035 gn 0.22 tok/s 277K el 410s
+step 1700/1831 lr 2.28e-04 wloc 1.00 loss 3.3771 drop 0.0250 lb 0.0116 z 0.0006 cache 0.0033 gn 0.22 tok/s 277K el 422s
+step 1750/1831 lr 2.11e-04 wloc 1.00 loss 3.8038 drop 0.0873 lb 0.0127 z 0.0006 cache 0.0037 gn 0.23 tok/s 277K el 434s
+  [route] step 1750 miss6 0.204 miss8 0.120 switch 0.860
+step 1800/1831 lr 2.02e-04 wloc 1.00 loss 3.4076 drop 0.0348 lb 0.0117 z 0.0006 cache 0.0018 gn 0.22 tok/s 277K el 446s
+step 1830/1831 lr 2.00e-04 wloc 1.00 loss 3.3604 drop 0.0227 lb 0.0116 z 0.0006 cache 0.0018 gn 0.23 tok/s 461K el 453s
+  [route] step 1830 miss6 0.202 miss8 0.123 switch 0.867
+train done 453s  (265K tok/s)
+saved /workspace/moe_cache_research/ckpt/cil_h_b003/model.pt
+[eval_frozen] prose ppl 59.331 | code ppl 8.464 | cross ppl 35.936 | miss@15/20/25/35 cross 0.2742/0.2138/0.1323/0.0668 | prose@20/25 0.2340/0.1419 | code@20/25 0.1247/0.0735 | dead 98/256 | uniq/seq 21.0 | 13s

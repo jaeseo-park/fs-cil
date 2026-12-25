@@ -1,0 +1,32 @@
+{
+ "label": "baseline_350m_s1",
+ "source_run": "base_big_s1",
+ "weights_sha256": "0b7bc7b368c14beb5a4653f5725f9e6712f2e32d8a6ce5555bee9f3a1800b570",
+ "config": {
+  "vocab_size": 50304,
+  "d_model": 768,
+  "n_layers": 12,
+  "n_heads": 12,
+  "n_experts": 32,
+  "top_k": 2,
+  "d_expert": 320,
+  "seq_len": 1024,
+  "rope_theta": 10000.0,
+  "router_bias": false,
+  "norm_eps": 1e-05
+ },
+ "expert_bytes_bf16": 1474560,
+ "experts_total": 384,
+ "all_expert_bytes_bf16": 566231040,
+ "eval_frozen_sha256": "02f9c2eff81c1aeeb1f6d2b7e7d57a4498974f9ccbb65bce2407b3260129f67d",
+ "prose_ppl": 41.597388118455335,
+ "code_ppl": 6.173025714674779,
+ "cross_ppl": 25.88633946882721,
+ "cross_miss": {
+  "miss@15": 0.6489043235778809,
+  "miss@20": 0.6026662588119507,
+  "miss@25": 0.5185522238413492,
+  "miss@35": 0.41006918748219806
+ },
+ "dead_experts": 0
+}

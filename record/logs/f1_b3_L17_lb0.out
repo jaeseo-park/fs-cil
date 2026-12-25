@@ -1,0 +1,10 @@
+== f1_b3_L17_lb0 | {"name": "f1_b3_L17_lb0", "size": "small", "seed": 0, "data_seed": 0, "tokens": 120000000.0, "bs": 64, "accum": 1, "lr": 0.002, "min_lr_frac": 0.1, "warmup": 200, "wd": 0.1, "cf": 4.0, "lb": 0.01, "lb_scope": "batch", "zloss": 0.001, "lb_layer0": 0.05, "cache_coef": 0.3, "cache_C": "6,8", "cache_kind": "freemax", "cache_margin": 0.5, "cache_doc_reset": false, "cache_free": 1, "cache_cap": 0.0, "cache2_coef": 0.0, "cache2_kind": "hinge", "cache2_free": 0, "cache2_margin": 0.5, "center": true, "loc_detach": false, "tv_coef": 0.0, "prev_coef": 0.0, "win_coef": 0.0, "win_W": 128, "win_m": 6, "win_kind": "topm", "loc_start": 0.1, "loc_ramp": 0.2, "loc_end": 1.0, "layers": "1-7", "bias_balance": 0.0, "bias_mode": "sign", "no_compile": false, "no_eval": false, "log_every": 50, "stat_every": 250}
+params total 134.9M active 40.6M | steps 1831 tok/step 65536
+step 0/1831 lr 1.00e-05 wloc 0.00 loss 10.9248 drop 0.0178 lb 0.0114 z 0.0126 lb0 0.0518 gn 8.32 tok/s 19K el 4s
+  [route] step 0 miss6 0.195 miss8 0.147 switch 0.733 load_min/max 0.01/6.36
+step 50/1831 lr 5.10e-04 wloc 0.00 loss 7.1771 drop 0.1051 lb 0.0120 z 0.0113 lb0 0.0529 gn 1.54 tok/s 279K el 15s
+step 100/1831 lr 1.01e-03 wloc 0.00 loss 6.0983 drop 0.0100 lb 0.0112 z 0.0096 lb0 0.0512 gn 0.46 tok/s 278K el 27s
+step 150/1831 lr 1.51e-03 wloc 0.00 loss 5.8767 drop 0.0147 lb 0.0122 z 0.0073 lb0 0.0525 gn 0.98 tok/s 279K el 39s
+step 200/1831 lr 2.00e-03 wloc 0.05 loss 5.5400 drop 0.0028 lb 0.0118 z 0.0061 lb0 0.0526 cache 0.0025 gn 0.45 tok/s 277K el 51s
+step 250/1831 lr 2.00e-03 wloc 0.18 loss 5.2404 drop 0.0020 lb 0.0114 z 0.0052 lb0 0.0512 cache 0.0067 gn 0.41 tok/s 276K el 63s
+  [route] step 250 miss6 0.466 miss8 0.371 switch 0.944 load_min/max 0.02/4.45
