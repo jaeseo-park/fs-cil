@@ -122,4 +122,4 @@ Suram used 16 experts per layer and 3 domains. FS-CIL uses 32 experts and 2 doma
 
 ## License
 
-The code is available under the [MIT license](LICENSE).
+The [MIT license](LICENSE) applies to the code in this repository and to all [model weights on Hugging Face](https://huggingface.co/js99999/fs-cil-checkpoints/blob/main/LICENSE). The training datasets retain their own licenses and terms.

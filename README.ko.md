@@ -120,4 +120,4 @@ Suram의 [*Cacheable by Design?* (arXiv:2608.18261)](https://arxiv.org/abs/2608.
 
 ## 라이선스
 
-코드는 [MIT 라이선스](LICENSE)로 공개한다.
+이 저장소의 코드와 [Hugging Face에 공개한 모든 모델 가중치](https://huggingface.co/js99999/fs-cil-checkpoints/blob/main/LICENSE)에 [MIT 라이선스](LICENSE)를 적용한다. 학습 데이터에는 각 데이터셋의 라이선스와 이용 조건이 적용된다.
