@@ -120,6 +120,8 @@ The negative result in Suram’s [*Cacheable by Design?* (arXiv:2608.18261)](htt
 
 Suram used 16 experts per layer and 3 domains. FS-CIL uses 32 experts and 2 domains. Suram’s loss rewards overlap between adjacent routing distributions and the evaluation measures LRU misses over a long stream. FS-CIL uses a hinge loss on simulated LRU state and starts each evaluation sequence with an empty cache. Given the differences in loss, cache protocol and quality criteria, we defer direct performance comparisons and any claim of novelty. See the [comparison table in benchmark §5.4](LOCAL_4060TI_BENCH.md#54-differences-from-cacheable-by-design-suram-arxiv260818261-v3-2026-12-15).
 
+- **[solar-tiered-moe](https://github.com/jaeseo-park/solar-tiered-moe)**: Tackles the same MoE expert-offloading bottleneck at inference with three-tier caching (8 GB VRAM / 32 GB RAM / NVMe) and prefetching. It runs the published Solar-Open-100B GGUF weights unchanged, without FS-CIL training.
+
 ## License
 
 The [MIT license](LICENSE) applies to the code in this repository and to all [model weights on Hugging Face](https://huggingface.co/js99999/fs-cil-checkpoints/blob/main/LICENSE). The training datasets retain their own licenses and terms.

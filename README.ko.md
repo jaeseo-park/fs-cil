@@ -118,6 +118,8 @@ Suram의 [*Cacheable by Design?* (arXiv:2608.18261)](https://arxiv.org/abs/2608.
 
 논문은 레이어당 expert 16개와 도메인 3개를, FS-CIL은 expert 32개와 도메인 2개를 사용했다. 논문은 인접 토큰의 라우팅 분포가 겹치는 정도를 손실에 반영하고 긴 스트림에서 LRU를 평가했다. FS-CIL은 시뮬레이션한 LRU 상태로 힌지 손실을 계산하고 시퀀스마다 빈 캐시로 평가를 시작했다. 손실과 캐시 평가 방식, 품질 기준이 달라 직접적인 성능 비교와 신규성 판정은 유보한다. 자세한 차이는 [로컬 검증 §5.4 비교표](LOCAL_4060TI_BENCH.md#54-differences-from-cacheable-by-design-suram-arxiv260818261-v3-2026-12-15)에 있다.
 
+- **[solar-tiered-moe](https://github.com/jaeseo-park/solar-tiered-moe)**: 추론 시점에 3계층 캐시(8 GB VRAM / 32 GB RAM / NVMe)와 프리페치로 같은 MoE 오프로딩 병목을 다룬다. Solar-Open-100B를 FS-CIL로 재학습하지 않고 공개된 GGUF 가중치를 그대로 사용한다.
+
 ## 라이선스
 
 이 저장소의 코드와 [Hugging Face에 공개한 모든 모델 가중치](https://huggingface.co/js99999/fs-cil-checkpoints/blob/main/LICENSE)에 [MIT 라이선스](LICENSE)를 적용한다. 학습 데이터에는 각 데이터셋의 라이선스와 이용 조건이 적용된다.
